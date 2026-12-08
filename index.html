@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granit Espinoza Salazar · Software engineer</title>
+<meta name="description" content="Granit Espinoza Salazar, software engineer en Lima: arquitectura de software, backend y pruebas. Wellnet, CTO de Psicogni y Ciencia de la Computación en UTEC.">
+<meta name="author" content="Granit Espinoza Salazar">
+<link rel="canonical" href="https://granitespinoza.github.io/">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<meta name="theme-color" content="#1642B5">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Granit Espinoza Salazar, software engineer">
+<meta property="og:description" content="Arquitectura de software, backend y pruebas para startups. Wellnet, Psicogni y UTEC.">
+<meta property="og:url" content="https://granitespinoza.github.io/">
+<meta property="og:image" content="https://granitespinoza.github.io/img/granit.jpg">
+<meta property="og:image:alt" content="Foto de Granit Espinoza Salazar">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Granit Espinoza Salazar, software engineer">
+<meta name="twitter:description" content="Arquitectura de software, backend y pruebas para startups.">
+<meta name="twitter:image" content="https://granitespinoza.github.io/img/granit.jpg">
+<meta property="profile:first_name" content="Granit">
+<meta property="profile:last_name" content="Espinoza Salazar">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "inLanguage": "es-PE",
+  "dateCreated": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://granitespinoza.github.io/#granit",
+    "name": "Granit Espinoza Salazar",
+    "alternateName": ["Granit Espinoza"],
+    "givenName": "Granit",
+    "familyName": "Espinoza Salazar",
+    "url": "https://granitespinoza.github.io/",
+    "image": "https://granitespinoza.github.io/img/granit.jpg",
+    "jobTitle": "Software Engineer",
+    "description": "Software engineer en Lima, Perú, enfocado en startups, arquitectura de software, backend y pruebas de software.",
+    "worksFor": [
+      {"@type": "Organization", "name": "Wellnet", "url": "https://www.linkedin.com/company/wellnet-ecuador"},
+      {"@type": "Organization", "name": "Psicogni"}
+    ],
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "UTEC - Universidad de Ingeniería y Tecnología", "url": "https://utec.edu.pe"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE"},
+    "email": "mailto:granit.espinoza@utec.edu.pe",
+    "knowsAbout": ["Arquitectura de software", "Ingeniería de software", "Pruebas y verificación de software", "Gestión de proyectos de software", "Backend", "Node.js", "NestJS", "Express", "PostgreSQL", "Python", "Cypress", "Docker", "AWS", "Startups"],
+    "hasCredential": [
+      {"@type": "EducationalOccupationalCredential", "name": "Cloud Advanced: Architecture and Technologies", "recognizedBy": {"@type": "Organization", "name": "Huawei"}},
+      {"@type": "EducationalOccupationalCredential", "name": "Ethical Hacker", "recognizedBy": {"@type": "Organization", "name": "Cisco"}}
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/granitespinoza/",
+      "https://github.com/granitespinoza",
+      "https://www.youtube.com/@GranitEspinozaSalazar"
+    ]
+  }
+}
+</script>
+<style>
+  :root {
+    --cobalto: #1642B5;
+    --cobalto-hondo: #0C2C7A;
+    --trazo: rgba(196, 214, 255, .22);
+    --papel: #F4F7FF;
+    --papel-suave: #C9D7FF;
+    --claro: #E9EFFF;
+    --tinta: #0A1F5C;
+    --tinta-suave: #33467E;
+    --senal: #FFCF3F;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Archivo", "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--papel); background: var(--cobalto); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--senal); outline-offset: 3px; border-radius: 6px; }
+  .claro a:focus-visible { outline-color: var(--tinta); }
+  img { max-width: 100%; display: block; }
+  .marco { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  .salto { position: absolute; left: -999px; }
+  .salto:focus { left: 16px; top: 12px; z-index: 10; background: var(--senal); color: var(--tinta); padding: 8px 14px; border-radius: 8px; }
+
+  .plano {
+    background-color: var(--cobalto);
+    background-image:
+      linear-gradient(var(--trazo) 1px, transparent 1px),
+      linear-gradient(90deg, var(--trazo) 1px, transparent 1px),
+      linear-gradient(rgba(196,214,255,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,214,255,.08) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  }
+
+  /* barra */
+  .barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; }
+  .marca { display: inline-flex; align-items: center; gap: 12px; font-weight: 720; font-stretch: 112%; text-decoration: none; }
+  .marca img { width: 40px; height: 40px; }
+  .menu { display: flex; gap: 24px; }
+  .menu a { text-decoration: none; font-weight: 600; color: var(--papel-suave); }
+  .menu a:hover { color: var(--senal); }
+
+  /* portada */
+  .portada { padding-bottom: 72px; }
+  .nombre { margin: 28px 0 0; font-stretch: 118%; font-weight: 820; font-size: clamp(2.5rem, 6.4vw, 6.2rem); line-height: .95; letter-spacing: -.025em; }
+  .nombre span { display: block; }
+  .nombre span + span { color: var(--papel-suave); }
+  .portada-cuerpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; margin-top: 32px; }
+  .rol { margin: 0 0 14px; font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 600; font-stretch: 106%; line-height: 1.3; max-width: 32ch; }
+  .intro { margin: 0 0 26px; color: var(--papel-suave); max-width: 46ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .boton { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; font-weight: 650; text-decoration: none; border: 1.5px solid var(--papel); transition: background .2s, color .2s, border-color .2s; }
+  .boton img { width: 20px; height: 20px; }
+  .boton.principal { background: var(--papel); color: var(--cobalto); }
+  .boton:hover { background: var(--senal); border-color: var(--senal); color: var(--tinta); }
+  .icono-claro { filter: brightness(0) invert(1); }
+  .boton:hover .icono-claro { filter: none; }
+
+  /* diagrama C4 */
+  .diagrama { width: 100%; height: auto; overflow: visible; }
+  .diagrama-movil { display: none; }
+  .caja { fill: rgba(12,44,122,.78); stroke: var(--papel); stroke-width: 1.5; }
+  .fondo-logo { fill: #fff; }
+  .t-nombre { font-weight: 700; font-size: 15px; fill: var(--papel); font-stretch: 106%; }
+  .t-tipo { font-size: 11.5px; fill: var(--papel-suave); }
+  .caja-persona { fill: var(--papel); }
+  .t-persona { font-weight: 750; font-size: 15px; fill: var(--cobalto); font-stretch: 104%; }
+  .t-persona-rol { font-size: 12.5px; fill: var(--tinta); }
+  .relacion { fill: none; stroke: var(--papel); stroke-width: 1.4; stroke-dasharray: 5 5; }
+  .t-relacion { font-size: 11.5px; fill: var(--papel); font-weight: 560; }
+  .fondo-etiqueta { fill: var(--cobalto); }
+  .paquete { fill: var(--senal); }
+  .leyenda { margin: 10px 0 0; font-size: .85rem; color: var(--papel-suave); text-align: right; }
+  .nodo-persona { transform-box: fill-box; transform-origin: center; }
+  @keyframes entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes crece { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+
+  /* secciones */
+  section { padding: 96px 0; }
+  h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); font-stretch: 112%; font-weight: 780; letter-spacing: -.015em; line-height: 1.05; }
+  .bajada { margin: 0 0 44px; max-width: 62ch; color: var(--papel-suave); }
+  .claro { background: var(--claro); color: var(--tinta); }
+  .claro .bajada { color: var(--tinta-suave); }
+  .hondo { background: var(--cobalto-hondo); }
+  .logo-empresa { width: 52px; height: 52px; border-radius: 12px; background: #fff; border: 1.5px solid #C5D3FA; object-fit: contain; }
+
+  /* experiencia */
+  .linea { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--cobalto); }
+  .hito { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 0 0 44px 28px; position: relative; }
+  .hito::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--claro); border: 3px solid var(--cobalto); }
+  .hito.actual::before { background: var(--senal); }
+  .fecha { font-weight: 650; color: var(--cobalto); font-stretch: 106%; }
+  .cabeza-hito { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; }
+  .hito h3 { margin: 0; font-size: 1.3rem; font-stretch: 106%; line-height: 1.25; }
+  .empresa { margin: 2px 0 0; font-weight: 600; color: var(--tinta-suave); }
+  .hito ul { margin: 0; padding-left: 18px; max-width: 70ch; }
+  .hito li { margin-bottom: 4px; }
+
+  /* dominios */
+  .dominios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 56px; }
+  .dominio { padding: 24px; border-radius: 14px; border: 1.5px solid var(--trazo); background: rgba(22,66,181,.45); }
+  .dominio h3 { margin: 0 0 8px; font-size: 1.25rem; font-stretch: 110%; line-height: 1.2; }
+  .dominio p { margin: 0; color: var(--papel-suave); }
+
+  /* capas del stack */
+  .capas { display: grid; gap: 10px; }
+  .capa { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; gap: 20px; padding: 16px 20px; border: 1.5px solid var(--trazo); border-radius: 12px; }
+  .capa h3 { margin: 0; font-size: 1.1rem; font-stretch: 110%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--papel); color: var(--tinta); font-weight: 600; font-size: .95rem; }
+  .chip img { width: 22px; height: 22px; }
+  .chip.sin-logo { padding-left: 12px; }
+  .metodo { margin: 44px 0 0; padding: 0; list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .metodo li { counter-increment: paso; padding-top: 12px; border-top: 3px solid var(--senal); font-weight: 600; }
+  .metodo li::before { content: counter(paso); display: block; font-stretch: 120%; font-weight: 800; font-size: 1.5rem; color: var(--senal); line-height: 1.1; }
+
+  /* proyectos */
+  .laminas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .lamina { position: relative; display: flex; flex-direction: column; border: 2px solid var(--papel); padding: 24px 24px 0; background: rgba(12,44,122,.35); }
+  .lamina::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--trazo); pointer-events: none; }
+  .lamina.destacada { grid-column: 1 / -1; }
+  .cabeza-lamina { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .cabeza-lamina .logo-empresa { width: 46px; height: 46px; border-color: transparent; }
+  .lamina h3 { margin: 0; font-size: 1.45rem; font-stretch: 112%; line-height: 1.15; }
+  .lamina p { margin: 0 0 18px; color: var(--papel-suave); max-width: 70ch; }
+  .lamina .chips { margin-bottom: 22px; }
+  .lamina .chip { font-size: .88rem; }
+  .rotulo { margin-top: auto; margin-inline: -24px; display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--papel); }
+  .rotulo div { padding: 10px 14px; font-size: .92rem; }
+  .rotulo div + div { border-left: 2px solid var(--papel); }
+  .rotulo b { display: block; font-size: .78rem; font-weight: 600; color: var(--papel-suave); }
+  .rotulo a { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+  .rotulo a img { width: 16px; height: 16px; }
+
+  /* fuera del código */
+  .galeria { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: start; }
+  .foto { margin: 0; }
+  .foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 2px solid var(--tinta); }
+  .foto figcaption { margin-top: 10px; font-weight: 650; display: flex; gap: 10px; align-items: center; }
+  .foto figcaption img { width: 34px; height: 34px; border: 0; border-radius: 0; aspect-ratio: auto; object-fit: contain; }
+  .foto figcaption small { display: block; font-weight: 400; color: var(--tinta-suave); font-size: .95rem; }
+  .logros { display: grid; gap: 18px; }
+  .logro { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 12px; background: var(--papel); border: 1.5px solid #C5D3FA; }
+  .logro .logo-empresa { width: 44px; height: 44px; flex: none; }
+  .logro h3 { margin: 0 0 4px; font-size: 1.1rem; font-stretch: 106%; }
+  .logro p { margin: 0; color: var(--tinta-suave); }
+
+  /* certificaciones */
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cert { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 12px; border: 1.5px solid var(--trazo); }
+  .cert .marca-cert { width: 44px; height: 44px; flex: none; padding: 8px; border-radius: 10px; background: var(--papel); }
+  .cert h3 { margin: 0; font-size: 1.02rem; font-stretch: 104%; line-height: 1.3; }
+  .cert p { margin: 2px 0 0; color: var(--papel-suave); font-size: .95rem; }
+  .mas-certs { margin: 24px 0 0; }
+
+  /* contacto */
+  .contacto { padding: 110px 0 56px; }
+  .contacto h2 { font-size: clamp(2.6rem, 7vw, 5.5rem); }
+  .correo { display: inline-block; margin: 6px 0 28px; font-size: clamp(1.1rem, 2.6vw, 1.7rem); font-weight: 650; text-underline-offset: 6px; overflow-wrap: anywhere; }
+  .pie { margin-top: 64px; padding-top: 22px; border-top: 1.5px solid var(--trazo); color: var(--papel-suave); font-size: .92rem; display: grid; gap: 6px; }
+  .pie p { margin: 0; }
+
+  @media (max-width: 960px) {
+    .portada-cuerpo { grid-template-columns: 1fr; }
+    .dominios, .certs { grid-template-columns: 1fr 1fr; }
+    .galeria { grid-template-columns: 1fr 1fr; }
+    .logros { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+    .metodo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .barra { flex-wrap: wrap; row-gap: 10px; }
+    .menu { width: 100%; gap: 16px; font-size: .95rem; }
+    .diagrama-escritorio { display: none; }
+    .diagrama-movil { display: block; }
+    .leyenda { text-align: left; }
+    .hito { grid-template-columns: 1fr; gap: 6px; padding-left: 22px; }
+    .capa { grid-template-columns: 1fr; gap: 10px; }
+    .dominios, .certs, .laminas, .galeria, .logros { grid-template-columns: 1fr; }
+    .metodo { grid-template-columns: 1fr 1fr; }
+    .rotulo { grid-template-columns: 1fr; }
+    .rotulo div + div { border-left: 0; border-top: 2px solid var(--papel); }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mov .letra, .mov .rota-pal { animation-name: aparece !important; }
+    .mov .rev, .mov .rev-mascara { translate: 0 0 !important; clip-path: none !important; }
+    .mov .pista { animation-duration: 90s !important; }
+    .escena, .mov .lamina { transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<link rel="stylesheet" href="css/anim.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="portada plano" id="inicio">
+  <div class="cinta"><nav class="barra marco" aria-label="Secciones">
+    <a class="marca" href="#inicio"><img src="img/logo.svg" alt="" width="40" height="40">Granit Espinoza</a>
+    <div class="menu"><a href="#experiencia">Experiencia</a><a href="#stack">Stack</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></div>
+  </nav></div>
+  <div class="marco">
+    <h1 class="nombre"><span>Granit</span> <span>Espinoza Salazar</span></h1>
+    <div class="portada-cuerpo">
+      <div>
+        <p class="rol">Software engineer enfocado en startups. Mi trabajo: <span class="rota" data-palabras="arquitectura de software|backend con NestJS y PostgreSQL|frontend con React y Next.js|pruebas y verificación">arquitectura de software, backend, frontend y pruebas.</span></p>
+        <p class="intro">Software engineer en Wellnet y CTO y cofundador de Psicogni. Estudio Ciencia de la Computación en UTEC, con especialidad en Ingeniería de Software.</p>
+        <div class="acciones">
+          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">LinkedIn</a>
+          <a class="boton" href="https://github.com/granitespinoza" rel="me"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="20" height="20">GitHub</a>
+          <a class="boton" href="#contacto">Escribirme</a>
+        </div>
+      </div>
+      <figure class="escena" style="margin:0">
+        <svg class="diagrama diagrama-escritorio" viewBox="0 0 640 600" role="img" aria-labelledby="titulo-diagrama">
+          <title id="titulo-diagrama">Diagrama de contexto de Granit Espinoza Salazar</title>
+          <desc>Lidera producto y arquitectura en Psicogni, desarrolla el backend de Wellnet, desarrolló módulos clínicos en Glucky Health, estudia Ingeniería de Software en UTEC y compitió en NASA Space Apps Challenge 2026.</desc>
+          <defs>
+            <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F4F7FF"/></marker>
+            <clipPath id="recorte-cara"><circle cx="320" cy="222" r="62"/></clipPath>
+          </defs>
+          <g class="enlace" style="--d:.9s">
+            <path id="r1" class="relacion" d="M262 196 C 220 160, 200 130, 192 112" marker-end="url(#flecha)"/>
+            <rect class="fondo-etiqueta" x="118" y="140" width="172" height="20" rx="4"/>
+            <text class="t-relacion" x="204" y="154" text-anchor="middle">Lidera producto y arquitectura</text>
+          </g>
+          <g class="enlace" style="--d:1.05s">
+            <path id="r2" class="relacion" d="M378 196 C 420 160, 440 130, 448 112" marker-end="url(#flecha)"/>
+            <rect class="fondo-etiqueta" x="368" y="140" width="130" height="20" rx="4"/>
+            <text class="t-relacion" x="433" y="154" text-anchor="middle">Desarrolla el backend</text>
+          </g>
+          <g class="enlace" style="--d:1.2s"><path id="r3" class="relacion" d="M418 330 L 452 330" marker-end="url(#flecha)"/></g>
+          <g class="enlace" style="--d:1.35s">
+            <path id="r4" class="relacion" d="M380 392 C 420 430, 440 460, 452 486" marker-end="url(#flecha)"/>
+            <rect class="fondo-etiqueta" x="398" y="424" width="104" height="20" rx="4"/>
+            <text class="t-relacion" x="450" y="438" text-anchor="middle">Compitió en 2026</text>
+          </g>
+          <g class="enlace" style="--d:1.5s">
+            <path id="r5" class="relacion" d="M260 392 C 220 430, 200 460, 188 486" marker-end="url(#flecha)"/>
+            <rect class="fondo-etiqueta" x="112" y="424" width="152" height="20" rx="4"/>
+            <text class="t-relacion" x="188" y="438" text-anchor="middle">Estudia Ingeniería de Software</text>
+          </g>
+
+          <g class="nodo" style="--d:.7s">
+            <rect class="caja" x="14" y="30" width="196" height="80" rx="10"/>
+            <rect class="fondo-logo" x="26" y="44" width="52" height="52" rx="10"/>
+            <image href="img/logos/psicogni.jpg" x="28" y="46" width="48" height="48"/>
+            <text class="t-nombre" x="90" y="66">Psicogni</text>
+            <text class="t-tipo" x="90" y="86">[Startup, CTO]</text>
+          </g>
+          <g class="nodo" style="--d:.8s">
+            <rect class="caja" x="430" y="30" width="196" height="80" rx="10"/>
+            <rect class="fondo-logo" x="442" y="44" width="52" height="52" rx="10"/>
+            <image href="img/logos/wellnet.jpg" x="444" y="46" width="48" height="48"/>
+            <text class="t-nombre" x="506" y="66">Wellnet</text>
+            <text class="t-tipo" x="506" y="86">[Startup B2B, actual]</text>
+          </g>
+          <g class="nodo" style="--d:.9s">
+            <rect class="caja" x="454" y="290" width="182" height="80" rx="10"/>
+            <rect class="fondo-logo" x="466" y="304" width="52" height="52" rx="10"/>
+            <image href="img/logos/glucky.jpg" x="468" y="306" width="48" height="48"/>
+            <text class="t-nombre" x="530" y="326">Glucky</text>
+            <text class="t-nombre" x="530" y="344">Health</text>
+            <text class="t-tipo" x="530" y="360">[Salud digital]</text>
+          </g>
+          <g class="nodo" style="--d:1s">
+            <rect class="caja" x="414" y="490" width="212" height="80" rx="10"/>
+            <rect class="fondo-logo" x="426" y="504" width="52" height="52" rx="10"/>
+            <image href="img/logos/nasa.svg" x="430" y="510" width="44" height="40"/>
+            <text class="t-nombre" x="490" y="526">NASA Space Apps</text>
+            <text class="t-tipo" x="490" y="546">[Hackatón, 2026]</text>
+          </g>
+          <g class="nodo" style="--d:1.1s">
+            <rect class="caja" x="14" y="490" width="212" height="80" rx="10"/>
+            <rect class="fondo-logo" x="26" y="504" width="52" height="52" rx="10"/>
+            <image href="img/logos/utec.jpg" x="28" y="506" width="48" height="48"/>
+            <text class="t-nombre" x="90" y="526">UTEC</text>
+            <text class="t-tipo" x="90" y="546">[Universidad]</text>
+          </g>
+
+          <g class="nodo nodo-persona" style="--d:.35s">
+            <rect class="caja-persona" x="218" y="262" width="204" height="130" rx="28"/>
+            <circle cx="320" cy="222" r="66" fill="#F4F7FF"/>
+            <image href="img/granit.jpg" x="258" y="160" width="124" height="124" clip-path="url(#recorte-cara)" preserveAspectRatio="xMidYMid slice"/>
+            <text class="t-persona" x="320" y="318" text-anchor="middle">Granit Espinoza Salazar</text>
+            <text class="t-persona-rol" x="320" y="340" text-anchor="middle">[Persona]</text>
+            <text class="t-persona-rol" x="320" y="362" text-anchor="middle">Software engineer</text>
+          </g>
+
+          <circle class="paquete" r="4"><animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+          <circle class="paquete" r="4"><animateMotion dur="3.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+          <circle class="paquete" r="4"><animateMotion dur="1.6s" begin="2.6s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+          <circle class="paquete" r="4"><animateMotion dur="3.4s" begin="3s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
+          <circle class="paquete" r="4"><animateMotion dur="3.8s" begin="3.4s" repeatCount="indefinite"><mpath href="#r5"/></animateMotion></circle>
+        </svg>
+
+        <svg class="diagrama diagrama-movil" viewBox="0 0 360 690" role="img" aria-labelledby="titulo-diagrama-movil">
+          <title id="titulo-diagrama-movil">Diagrama de contexto de Granit Espinoza Salazar con Wellnet, Psicogni, Glucky Health, UTEC y NASA Space Apps.</title>
+          <defs>
+            <marker id="flecha-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F4F7FF"/></marker>
+            <clipPath id="recorte-cara-m"><circle cx="180" cy="64" r="52"/></clipPath>
+          </defs>
+          <g class="nodo nodo-persona" style="--d:.2s">
+            <rect class="caja-persona" x="70" y="96" width="220" height="92" rx="24"/>
+            <circle cx="180" cy="64" r="56" fill="#F4F7FF"/>
+            <image href="img/granit.jpg" x="128" y="12" width="104" height="104" clip-path="url(#recorte-cara-m)" preserveAspectRatio="xMidYMid slice"/>
+            <text class="t-persona" x="180" y="146" text-anchor="middle">Granit Espinoza Salazar</text>
+            <text class="t-persona-rol" x="180" y="168" text-anchor="middle">Software engineer</text>
+          </g>
+          <g class="enlace" style="--d:.6s"><path id="m0" class="relacion" d="M30 188 L 30 650"/></g>
+          <g class="nodo" style="--d:.7s"><path class="relacion" d="M30 250 L 48 250" marker-end="url(#flecha-m)"/><rect class="caja" x="52" y="214" width="296" height="72" rx="10"/><rect class="fondo-logo" x="62" y="224" width="52" height="52" rx="10"/><image href="img/logos/wellnet.jpg" x="64" y="226" width="48" height="48"/><text class="t-nombre" x="126" y="246">Wellnet</text><text class="t-tipo" x="126" y="266">Desarrolla el backend</text></g>
+          <g class="nodo" style="--d:.8s"><path class="relacion" d="M30 338 L 48 338" marker-end="url(#flecha-m)"/><rect class="caja" x="52" y="302" width="296" height="72" rx="10"/><rect class="fondo-logo" x="62" y="312" width="52" height="52" rx="10"/><image href="img/logos/psicogni.jpg" x="64" y="314" width="48" height="48"/><text class="t-nombre" x="126" y="334">Psicogni</text><text class="t-tipo" x="126" y="354">Lidera producto y arquitectura</text></g>
+          <g class="nodo" style="--d:.9s"><path class="relacion" d="M30 426 L 48 426" marker-end="url(#flecha-m)"/><rect class="caja" x="52" y="390" width="296" height="72" rx="10"/><rect class="fondo-logo" x="62" y="400" width="52" height="52" rx="10"/><image href="img/logos/glucky.jpg" x="64" y="402" width="48" height="48"/><text class="t-nombre" x="126" y="422">Glucky Health</text><text class="t-tipo" x="126" y="442">Desarrolló módulos clínicos</text></g>
+          <g class="nodo" style="--d:1s"><path class="relacion" d="M30 514 L 48 514" marker-end="url(#flecha-m)"/><rect class="caja" x="52" y="478" width="296" height="72" rx="10"/><rect class="fondo-logo" x="62" y="488" width="52" height="52" rx="10"/><image href="img/logos/utec.jpg" x="64" y="490" width="48" height="48"/><text class="t-nombre" x="126" y="510">UTEC</text><text class="t-tipo" x="126" y="530">Estudia Ingeniería de Software</text></g>
+          <g class="nodo" style="--d:1.1s"><path class="relacion" d="M30 602 L 48 602" marker-end="url(#flecha-m)"/><rect class="caja" x="52" y="566" width="296" height="72" rx="10"/><rect class="fondo-logo" x="62" y="576" width="52" height="52" rx="10"/><image href="img/logos/nasa.svg" x="66" y="582" width="44" height="40"/><text class="t-nombre" x="126" y="598">NASA Space Apps</text><text class="t-tipo" x="126" y="618">Compitió en 2026</text></g>
+          <circle class="paquete" r="4"><animateMotion dur="3.6s" begin="1.4s" repeatCount="indefinite"><mpath href="#m0"/></animateMotion></circle>
+        </svg>
+        <figcaption class="leyenda">Mi contexto, dibujado como un diagrama C4</figcaption>
+      </figure>
+    </div>
+    <ul class="cifras">
+      <li><b data-n="3">3</b><span>startups donde construí producto</span></li>
+      <li><b data-n="55">55</b><span>repositorios públicos en GitHub</span></li>
+      <li><b data-n="21">21</b><span>certificaciones</span></li>
+      <li><b data-n="187">187</b><span>escenarios de API probados en Qolqe</span></li>
+    </ul>
+  </div>
+</header>
+<div class="banda" aria-hidden="true" hidden></div>
+
+<main id="contenido">
+  <section class="claro" id="experiencia">
+    <div class="marco">
+      <h2>Dónde he construido software</h2>
+      <p class="bajada">Startups de salud, bienestar y servicios en Latinoamérica, del roadmap al deploy.</p>
+      <ol class="linea">
+        <li class="hito actual">
+          <div class="fecha">Ago 2026 a hoy</div>
+          <div>
+            <div class="cabeza-hito"><img class="logo-empresa" src="img/logos/wellnet.jpg" alt="" width="52" height="52"><div><h3>Software engineer, full stack</h3><p class="empresa">Wellnet, bienestar corporativo B2B en Ecuador (remoto)</p></div></div>
+            <ul>
+              <li>Implemento funcionalidades del backend con NestJS y TypeScript.</li>
+              <li>Desarrollé los flujos de facturación para empresas e integré la pasarela de pagos.</li>
+              <li>Doy soporte a la arquitectura de datos y documento el sistema con diagramas de arquitectura.</li>
+              <li>Diagnostico y corrijo incidencias, con QA de cada cambio.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="hito actual">
+          <div class="fecha">Ene 2026 a hoy</div>
+          <div>
+            <div class="cabeza-hito"><img class="logo-empresa" src="img/logos/psicogni.jpg" alt="" width="52" height="52"><div><h3>CTO y cofundador</h3><p class="empresa">Psicogni, Lima</p></div></div>
+            <ul>
+              <li>Lidero el producto y la arquitectura técnica de un SaaS clínico modular para profesionales de salud mental: pacientes, sesiones, agenda, cobranzas e informes.</li>
+              <li>Defino la visión de producto y las decisiones técnicas de principio a fin.</li>
+              <li>Desarrollo full stack con React, Next.js y TypeScript, y diseño la arquitectura de datos y las integraciones.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="hito">
+          <div class="fecha">Jun a oct 2026</div>
+          <div>
+            <div class="cabeza-hito"><img class="logo-empresa" src="img/logos/glucky.jpg" alt="" width="52" height="52"><div><h3>Software engineer, full stack</h3><p class="empresa">Glucky Health, salud digital para centros médicos de LATAM</p></div></div>
+            <ul>
+              <li>Desarrollé el módulo de información clínica y seguimiento de pacientes en un monorepo TypeScript con Node.js, Express y PostgreSQL con Drizzle ORM.</li>
+              <li>Integré automatizaciones y mensajería por WhatsApp, y modelé la base de datos para los indicadores del negocio.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="hito">
+          <div class="fecha">Ene a mar 2026</div>
+          <div>
+            <div class="cabeza-hito"><div><h3>Desarrollador web</h3><p class="empresa">Firma Legal Jaramillo &amp; Asociados, Huánuco</p></div></div>
+            <ul>
+              <li>Diseñé y desarrollé la web oficial de la firma, <a href="https://alexjaramillo.info">alexjaramillo.info</a>, con React, Vite y TypeScript, publicada en Vercel.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hondo" id="stack">
+    <div class="marco">
+      <h2>Arquitectura, pruebas y stack</h2>
+      <p class="bajada">Tres áreas de la ingeniería de software que trabajo a diario, y las herramientas que uso en cada capa.</p>
+      <div class="dominios">
+        <div class="dominio"><h3>Arquitectura de software</h3><p>Diseño la arquitectura de datos e integraciones de Psicogni y documento la arquitectura en Wellnet con diagramas. Uso un método de arquitectura con IA: diseño por incrementos, contraste de decisiones y verificación de entregas.</p></div>
+        <div class="dominio"><h3>Pruebas y verificación</h3><p>Pruebas de API, web y rendimiento con Karate, Schemathesis y Cypress, en CI/CD con GitHub Actions y con trazabilidad de cada caso.</p></div>
+        <div class="dominio"><h3>Gestión de software</h3><p>Trabajo con Scrum y con roadmap: en Tutorly.AI para Fe y Alegría y en Psicogni, desde la priorización hasta el deploy.</p></div>
+      </div>
+      <div class="capas">
+        <div class="capa"><h3>Interfaz</h3><ul class="chips"><li class="chip"><img src="img/logos/typescript-original.svg" alt="" width="22" height="22">TypeScript</li><li class="chip"><img src="img/logos/react-original.svg" alt="" width="22" height="22">React</li><li class="chip"><img src="img/logos/nextjs-original.svg" alt="" width="22" height="22">Next.js</li><li class="chip"><img src="img/logos/vitejs-original.svg" alt="" width="22" height="22">Vite</li></ul></div>
+        <div class="capa"><h3>Servicios y APIs</h3><ul class="chips"><li class="chip"><img src="img/logos/nodejs-original.svg" alt="" width="22" height="22">Node.js</li><li class="chip"><img src="img/logos/express-original.svg" alt="" width="22" height="22">Express</li><li class="chip"><img src="img/logos/nestjs-original.svg" alt="" width="22" height="22">NestJS</li><li class="chip"><img src="img/logos/python-original.svg" alt="" width="22" height="22">Python</li><li class="chip"><img src="img/logos/django-plain.svg" alt="" width="22" height="22">Django</li></ul></div>
+        <div class="capa"><h3>Datos</h3><ul class="chips"><li class="chip"><img src="img/logos/postgresql-original.svg" alt="" width="22" height="22">PostgreSQL</li><li class="chip"><img src="img/logos/si-drizzle.svg" alt="" width="22" height="22">Drizzle ORM</li><li class="chip"><img src="img/logos/pandas-original.svg" alt="" width="22" height="22">Pandas</li></ul></div>
+        <div class="capa"><h3>Pruebas y calidad</h3><ul class="chips"><li class="chip"><img src="img/logos/cypressio-original.svg" alt="" width="22" height="22">Cypress</li><li class="chip"><img src="img/logos/pytest-original.svg" alt="" width="22" height="22">pytest</li><li class="chip"><img src="img/logos/sonarqube-original.svg" alt="" width="22" height="22">SonarQube</li><li class="chip"><img src="img/logos/githubactions-original.svg" alt="" width="22" height="22">GitHub Actions</li><li class="chip sin-logo">Karate</li><li class="chip sin-logo">Schemathesis</li></ul></div>
+        <div class="capa"><h3>Nube y despliegue</h3><ul class="chips"><li class="chip"><img src="img/logos/docker-original.svg" alt="" width="22" height="22">Docker</li><li class="chip"><img src="img/logos/aws.svg" alt="" width="22" height="22">AWS</li><li class="chip"><img src="img/logos/vercel-original.svg" alt="" width="22" height="22">Vercel</li><li class="chip"><img src="img/logos/si-huawei.svg" alt="" width="22" height="22">Huawei Cloud</li><li class="chip"><img src="img/logos/git-original.svg" alt="" width="22" height="22">Git</li><li class="chip"><img src="img/logos/github-original.svg" alt="" width="22" height="22">GitHub</li></ul></div>
+      </div>
+      <ol class="metodo" aria-label="Mi método de trabajo">
+        <li>Entiendo el problema</li>
+        <li>Defino el alcance</li>
+        <li>Modelo los datos</li>
+        <li>Construyo</li>
+        <li>Valido</li>
+        <li>Itero</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="plano" id="proyectos">
+    <div class="marco">
+      <h2>Proyectos</h2>
+      <p class="bajada">Una selección de mi GitHub. Los que son privados se indican sin enlace.</p>
+      <div class="laminas">
+        <article class="lamina destacada">
+          <div class="cabeza-lamina"><img class="logo-empresa" src="img/logos/nasa.svg" alt="" width="46" height="46"><h3>ASTRAVITAL</h3></div>
+          <p>Compañero de salud a bordo para astronautas en una estación lunar o una base en Marte. Compara el ritmo cardiaco en reposo y la densidad ósea con la línea base de cada astronauta, y sigue funcionando cuando la comunicación con la Tierra se corta. Prototipo con datos simulados, para el reto de monitoreo de salud de NASA Space Apps Challenge 2026.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/javascript-original.svg" alt="" width="22" height="22">JavaScript</li><li class="chip sin-logo">Funciona sin conexión</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>NASA Space Apps Challenge 2026, Lima</div><div><b>Código</b><a href="https://github.com/granitespinoza/astravital"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="16" height="16">astravital</a></div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>Qolqe Wallet: QA del grupo 4</h3></div>
+          <p>Verificación de una billetera digital: 187 escenarios de API y 65 escenarios web, pruebas de rendimiento y un pipeline de CI/CD con la matriz de trazabilidad. Trabajo en dupla con Franco.</p>
+          <ul class="chips"><li class="chip sin-logo">Karate</li><li class="chip sin-logo">Schemathesis</li><li class="chip"><img src="img/logos/githubactions-original.svg" alt="" width="22" height="22">GitHub Actions</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Pruebas y Verificación de Software, UTEC</div><div><b>Código</b><a href="https://github.com/granitespinoza/qolqe-g4-qa"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="16" height="16">qolqe-g4-qa</a></div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>Método de arquitectura con IA</h3></div>
+          <p>Mi forma de resolver arquitectura de software con Claude y Codex: entender el escenario, diseñar por incrementos, contrastar decisiones y verificar las entregas, con contexto progresivo para que otro agente pueda continuar.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/python-original.svg" alt="" width="22" height="22">Python</li><li class="chip sin-logo">Arquitectura de software</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Arquitectura de Software, UTEC</div><div><b>Código</b>Repositorio privado</div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>Django Quality Demo</h3></div>
+          <p>Demostración de ingeniería de calidad: endpoints JSON con Django, pruebas con pytest, cobertura, análisis con SonarQube, PostgreSQL y Docker Compose.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/django-plain.svg" alt="" width="22" height="22">Django</li><li class="chip"><img src="img/logos/pytest-original.svg" alt="" width="22" height="22">pytest</li><li class="chip"><img src="img/logos/sonarqube-original.svg" alt="" width="22" height="22">SonarQube</li><li class="chip"><img src="img/logos/docker-original.svg" alt="" width="22" height="22">Docker</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Calidad de software</div><div><b>Código</b><a href="https://github.com/granitespinoza/django-quality-demo"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="16" height="16">django-quality-demo</a></div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>UTEC Diagram</h3></div>
+          <p>Frontend de diagramas como código para la hackatón de Cloud Computing de UTEC, conectado a una API.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/react-original.svg" alt="" width="22" height="22">React</li><li class="chip"><img src="img/logos/typescript-original.svg" alt="" width="22" height="22">TypeScript</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Hackatón de Cloud Computing, UTEC</div><div><b>Código</b><a href="https://github.com/granitespinoza/UTECdiagram"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="16" height="16">UTECdiagram</a></div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>Tutorly.AI</h3></div>
+          <p>Plataforma educativa para Fe y Alegría, un cliente real. Desarrollé el frontend con React y Next.js, con vistas de alumno y docente, y lo integré con el backend usando Scrum.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/react-original.svg" alt="" width="22" height="22">React</li><li class="chip"><img src="img/logos/nextjs-original.svg" alt="" width="22" height="22">Next.js</li><li class="chip"><img src="img/logos/typescript-original.svg" alt="" width="22" height="22">TypeScript</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Ingeniería de Software, UTEC 2025</div><div><b>Código</b><a href="https://github.com/granitespinoza/tutor-ai-final-v-2-4-5"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="16" height="16">tutor-ai-final</a></div></div>
+        </article>
+        <article class="lamina">
+          <div class="cabeza-lamina"><h3>Web de Jaramillo &amp; Asociados</h3></div>
+          <p>Web oficial de una firma legal de Huánuco, diseñada y desarrollada de punta a punta y publicada en Vercel.</p>
+          <ul class="chips"><li class="chip"><img src="img/logos/react-original.svg" alt="" width="22" height="22">React</li><li class="chip"><img src="img/logos/vitejs-original.svg" alt="" width="22" height="22">Vite</li><li class="chip"><img src="img/logos/vercel-original.svg" alt="" width="22" height="22">Vercel</li></ul>
+          <div class="rotulo"><div><b>Contexto</b>Cliente real, 2026</div><div><b>Sitio</b><a href="https://alexjaramillo.info">alexjaramillo.info</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro" id="fuera-del-codigo">
+    <div class="marco">
+      <h2>Fuera del código</h2>
+      <p class="bajada">Hackatones, comunidad y emprendimiento.</p>
+      <div class="galeria">
+        <figure class="foto">
+          <img src="img/nasa-space-apps.jpg" alt="Granit con la polera de NASA Space Apps Challenge 2026" width="720" height="960" loading="lazy">
+          <figcaption><img src="img/logos/nasa.svg" alt="" width="34" height="34"><span>NASA Space Apps Challenge 2026<small>Sede Lima. Mi equipo construyó ASTRAVITAL.</small></span></figcaption>
+        </figure>
+        <figure class="foto">
+          <img src="img/disruption.jpg" alt="Granit con la polera de Disruption" width="540" height="840" loading="lazy">
+          <figcaption><span>Disruption<small>Con mi equipo.</small></span></figcaption>
+        </figure>
+        <div class="logros">
+          <div class="logro"><img class="logo-empresa" src="img/logos/utec.jpg" alt="" width="44" height="44"><div><h3>Pre-IncUVa 2026</h3><p>Seleccionado en la preincubadora de UTEC Ventures.</p></div></div>
+          <div class="logro"><div><h3>Banco de Alimentos Perú</h3><p>Voluntario en rescate de alimentos desde enero de 2025, con más de 30 horas de servicio.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hondo" id="certificaciones">
+    <div class="marco">
+      <h2>Certificaciones</h2>
+      <p class="bajada">Las más cercanas a mi trabajo. Hay 21 en total en mi LinkedIn.</p>
+      <ul class="certs">
+        <li class="cert"><img class="marca-cert" src="img/logos/si-huawei.svg" alt="" width="44" height="44"><div><h3>Cloud Advanced: Architecture and Technologies</h3><p>Huawei, 2026</p></div></li>
+        <li class="cert"><img class="marca-cert" src="img/logos/si-cisco.svg" alt="" width="44" height="44"><div><h3>Ethical Hacker</h3><p><a href="https://www.credly.com/badges/6818db71-29be-4fca-be1e-3c1c1b673bc9/public_url">Cisco, 2026</a></p></div></li>
+        <li class="cert"><img class="marca-cert" src="img/logos/si-kaggle.svg" alt="" width="44" height="44"><div><h3>Intro to Machine Learning</h3><p><a href="https://www.kaggle.com/learn/certification/granitespinoza/intro-to-machine-learning">Kaggle, 2026</a></p></div></li>
+        <li class="cert"><img class="marca-cert" src="img/logos/si-kaggle.svg" alt="" width="44" height="44"><div><h3>Python y Pandas</h3><p><a href="https://www.kaggle.com/learn/certification/granitespinoza/python">Kaggle, 2026</a></p></div></li>
+        <li class="cert"><img class="marca-cert" src="img/logos/si-google.svg" alt="" width="44" height="44"><div><h3>Foundations of Cybersecurity</h3><p>Google, 2025</p></div></li>
+        <li class="cert"><img class="marca-cert" src="img/logos/python-original.svg" alt="" width="44" height="44"><div><h3>Python and Cursor: smarter development with AI</h3><p>Santander Open Academy, 2026</p></div></li>
+      </ul>
+      <p class="mas-certs"><a href="https://www.linkedin.com/in/granitespinoza/details/certifications/">Ver las 21 certificaciones en LinkedIn</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="contacto plano" id="contacto">
+  <div class="marco">
+    <h2>Conversemos</h2>
+    <p class="bajada">Si construyes una startup o necesitas a alguien que piense la arquitectura y la calidad del software, escríbeme.</p>
+    <a class="correo" href="mailto:granit.espinoza@utec.edu.pe">granit.espinoza@utec.edu.pe</a>
+    <div class="acciones">
+      <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">LinkedIn</a>
+      <a class="boton" href="https://github.com/granitespinoza" rel="me"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="20" height="20">GitHub</a>
+      <a class="boton" href="https://www.youtube.com/@GranitEspinozaSalazar" rel="me"><img src="img/logos/si-youtube.svg" alt="" width="20" height="20">YouTube</a>
+    </div>
+    <div class="pie">
+      <p lang="en">Granit Espinoza Salazar is a software engineer in Lima, Peru, focused on startups, software architecture, backend development and software testing. He is a software engineer at Wellnet, CTO and co-founder of Psicogni, and a Computer Science student at UTEC.</p>
+      <p>Actualizado en diciembre de 2026. Los logos pertenecen a sus dueños.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

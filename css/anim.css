@@ -1,0 +1,112 @@
+/* Fuente local: la página no depende de la red para verse bien. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Todo lo de abajo que oculta contenido vive bajo html.mov.
+   main.js pone esa clase solo si hay JS, IntersectionObserver y el usuario acepta movimiento.
+   Sin esa clase la página se ve completa y quieta. */
+
+/* ---------- barra fija y progreso ---------- */
+.cinta { position: fixed; inset: 0 0 auto 0; z-index: 20; transition: background .3s, box-shadow .3s; }
+.cinta.pegada { background: rgba(12, 44, 122, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(196, 214, 255, .25); }
+.cinta .barra { padding: 14px 0; }
+.portada { position: relative; padding-top: 84px; overflow: hidden; }
+section, footer { scroll-margin-top: 70px; }
+.menu a { position: relative; padding: 4px 0; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--senal); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s; }
+.menu a.activo { color: var(--papel); }
+.menu a.activo::after, .menu a:hover::after { transform: scaleX(1); }
+.progreso { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--senal); transform: scaleX(0); transform-origin: 0 50%; z-index: 30; }
+
+/* ---------- portada ---------- */
+.portada::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(460px circle at var(--mx, 72%) var(--my, 34%), rgba(255, 255, 255, .16), transparent 66%); }
+.portada > * { position: relative; z-index: 1; }
+.nombre > span { overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.palabra { display: inline-block; white-space: nowrap; }
+.mov .letra { display: inline-block; animation: letra .95s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--c) * 34ms + 120ms); }
+@keyframes letra { from { opacity: 0; transform: translateY(105%) rotate(7deg); } to { opacity: 1; transform: none; } }
+
+.rota { display: block; min-height: 2.7em; color: var(--senal); }
+.rota-pal { display: inline-block; }
+.rota-pal.entra { animation: rota-entra .5s cubic-bezier(.2, .8, .2, 1) both; }
+.rota-pal.sale { animation: rota-sale .35s ease-in both; }
+@keyframes rota-entra { from { opacity: 0; transform: translateY(70%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rota-sale { to { opacity: 0; transform: translateY(-60%); filter: blur(6px); } }
+
+.escena { transform: perspective(1200px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .25s ease-out; will-change: transform; }
+.mov .nodo, .mov .enlace { opacity: 0; animation: aparece .7s ease forwards; animation-delay: var(--d, 0s); }
+.mov .nodo-persona { animation-name: crece; }
+.nodo { transition: filter .2s; }
+.nodo:hover { filter: drop-shadow(0 0 10px rgba(255, 207, 63, .7)); }
+
+.boton { transition: background .2s, color .2s, border-color .2s, translate .2s ease-out; }
+
+.cifras { list-style: none; margin: 52px 0 0; padding: 26px 0 0; border-top: 1.5px solid var(--trazo); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.cifras b { display: block; font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 820; font-stretch: 118%; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifras span { color: var(--papel-suave); font-size: .98rem; }
+
+/* ---------- banda de logos ---------- */
+.banda { overflow: hidden; background: var(--papel); border-block: 2px solid var(--tinta); padding: 14px 0; }
+.pista { display: flex; gap: 46px; width: max-content; margin: 0; padding: 0; list-style: none; }
+.mov .pista { animation: corre 42s linear infinite; }
+.banda:hover .pista { animation-play-state: paused; }
+.pista li { display: inline-flex; align-items: center; gap: 10px; color: var(--tinta); font-weight: 650; white-space: nowrap; }
+.pista img { width: 28px; height: 28px; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* ---------- entrada y salida al hacer scroll ---------- */
+.mov .rev { opacity: 0; translate: 0 36px; transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .7s cubic-bezier(.2, .7, .2, 1); transition-delay: 0s; }
+.mov .rev.sale { translate: 0 -28px; }
+.mov .rev.visto { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) * 80ms); }
+.mov .rev-mascara { clip-path: inset(0 0 100% 0); translate: 0 45%; transition: clip-path .85s cubic-bezier(.2, .7, .2, 1), translate .85s cubic-bezier(.2, .7, .2, 1); }
+.mov .rev-mascara.sale { clip-path: inset(100% 0 0 0); translate: 0 -45%; }
+.mov .rev-mascara.visto { clip-path: inset(-10% -5% -20% -5%); translate: 0 0; }
+
+/* línea de tiempo que se llena con el scroll */
+.mov .linea { position: relative; border-left-color: #C5D3FA; }
+.mov .linea::before { content: ""; position: absolute; left: -3px; top: 0; width: 4px; height: 100%; border-radius: 2px; background: var(--cobalto); transform: scaleY(var(--avance, 0)); transform-origin: 50% 0; }
+.mov .hito::before { transition: scale .35s cubic-bezier(.3, 1.6, .5, 1), background .35s; scale: .6; z-index: 1; }
+.mov .hito.visto::before { scale: 1; }
+
+/* chips que brotan dentro de cada capa */
+.mov .capa .chip { opacity: 0; scale: .7; transition: opacity .4s, scale .45s cubic-bezier(.3, 1.5, .5, 1); }
+.mov .capa.visto .chip { opacity: 1; scale: 1; transition-delay: calc(var(--j, 0) * 55ms + 180ms); }
+.chip { transition: translate .2s; }
+.capa .chip:hover { translate: 0 -3px; }
+
+/* método: el paso activo se enciende en secuencia */
+.mov .metodo li.visto::before { animation: paso 4.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .8s); }
+@keyframes paso { 0%, 20%, 100% { text-shadow: none; scale: 1; } 8% { text-shadow: 0 0 18px rgba(255, 207, 63, .9); } }
+
+/* láminas con inclinación 3D y brillo que sigue al cursor */
+.mov .lamina { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), translate .7s cubic-bezier(.2, .7, .2, 1), transform .18s ease-out, box-shadow .25s; }
+.lamina::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(340px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .2), transparent 60%); }
+.lamina:hover::after { opacity: 1; }
+.lamina:hover { box-shadow: 0 24px 50px -22px rgba(4, 16, 54, .85); }
+
+/* fotos: la persiana sube mientras entran en pantalla */
+@supports (animation-timeline: view()) {
+  .mov .foto > img { animation: persiana linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
+  @keyframes persiana { from { clip-path: inset(0 0 70% 0 round 10px); } to { clip-path: inset(0 0 0 0 round 10px); } }
+}
+
+.dominio, .cert, .logro { transition: translate .25s, border-color .25s, box-shadow .25s; }
+.dominio:hover, .cert:hover { translate: 0 -5px; border-color: var(--senal); }
+.logro:hover { translate: 0 -4px; box-shadow: 0 16px 30px -18px rgba(10, 31, 92, .5); }
+
+/* contacto */
+.copiar { margin-left: 12px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--papel); background: transparent; color: var(--papel); font: inherit; font-weight: 650; font-size: .95rem; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.copiar:hover, .copiar.hecho { background: var(--senal); border-color: var(--senal); color: var(--tinta); }
+
+@media (max-width: 700px) {
+  .portada { padding-top: 112px; }
+  .cinta .barra { padding: 10px 0; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .copiar { margin: 0 0 24px; display: block; }
+  section, footer { scroll-margin-top: 100px; }
+}
