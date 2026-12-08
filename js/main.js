@@ -4,6 +4,8 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const conMov = 'IntersectionObserver' in window;
+  const ingles = raiz.lang === 'en';
+  const txt = ingles ? { copiar: 'Copy email', copiado: 'Email copied', error: 'Could not copy' } : { copiar: 'Copiar correo', copiado: 'Correo copiado', error: 'No se pudo copiar' };
   const $ = (s, c = d) => c.querySelector(s);
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const limita = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -45,12 +47,12 @@
   const correo = $('.correo');
   if (correo && navigator.clipboard) {
     const b = d.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-live', 'polite'); b.className = 'copiar'; b.textContent = 'Copiar correo';
+    b.type = 'button'; b.setAttribute('aria-live', 'polite'); b.className = 'copiar'; b.textContent = txt.copiar;
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(correo.textContent.trim()); b.textContent = 'Correo copiado'; }
-      catch { b.textContent = 'No se pudo copiar'; }
+      try { await navigator.clipboard.writeText(correo.textContent.trim()); b.textContent = txt.copiado; }
+      catch { b.textContent = txt.error; }
       b.classList.add('hecho');
-      setTimeout(() => { b.textContent = 'Copiar correo'; b.classList.remove('hecho'); }, 2200);
+      setTimeout(() => { b.textContent = txt.copiar; b.classList.remove('hecho'); }, 2200);
     });
     correo.after(b);
   }
