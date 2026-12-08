@@ -197,9 +197,10 @@
   .rotulo a img { width: 16px; height: 16px; }
 
   /* fuera del código */
-  .galeria { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; align-items: start; }
+  .galeria { display: grid; grid-template-columns: 1fr 1.75fr; gap: 28px; align-items: start; }
+  .logros { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
   .foto { margin: 0; }
-  .foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 2px solid var(--tinta); }
+  .foto img { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--tinta); }
   .foto figcaption { margin-top: 10px; font-weight: 650; display: flex; gap: 10px; align-items: center; }
   .foto figcaption img { width: 34px; height: 34px; border: 0; border-radius: 0; aspect-ratio: auto; object-fit: contain; }
   .foto figcaption small { display: block; font-weight: 400; color: var(--tinta-suave); font-size: .95rem; }
@@ -533,7 +534,7 @@
           <figcaption><img src="img/logos/nasa.svg" alt="" width="34" height="34"><span>NASA Space Apps Challenge 2026<small>Sede Lima. Mi equipo construyó ASTRAVITAL.</small></span></figcaption>
         </figure>
         <figure class="foto">
-          <img src="img/disruption.jpg" alt="Granit con la polera de Disruption" width="540" height="840" loading="lazy">
+          <img src="img/disruption.jpg" alt="Granit con su equipo en Disruption" width="1200" height="900" loading="lazy">
           <figcaption><span>Disruption<small>Con mi equipo.</small></span></figcaption>
         </figure>
         <div class="logros">
