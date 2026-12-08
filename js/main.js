@@ -45,10 +45,11 @@
   const correo = $('.correo');
   if (correo && navigator.clipboard) {
     const b = d.createElement('button');
-    b.type = 'button'; b.className = 'copiar'; b.textContent = 'Copiar correo';
+    b.type = 'button'; b.setAttribute('aria-live', 'polite'); b.className = 'copiar'; b.textContent = 'Copiar correo';
     b.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(correo.textContent.trim());
-      b.textContent = 'Correo copiado'; b.classList.add('hecho');
+      try { await navigator.clipboard.writeText(correo.textContent.trim()); b.textContent = 'Correo copiado'; }
+      catch { b.textContent = 'No se pudo copiar'; }
+      b.classList.add('hecho');
       setTimeout(() => { b.textContent = 'Copiar correo'; b.classList.remove('hecho'); }, 2200);
     });
     correo.after(b);
@@ -110,7 +111,7 @@
   ];
   const ojo = new IntersectionObserver(es => es.forEach(e => {
     const el = e.target;
-    if (e.intersectionRatio >= 0.14) { el.classList.add('visto'); el.classList.remove('sale'); }
+    if (e.isIntersecting && (e.intersectionRatio >= 0.14 || e.intersectionRect.height > innerHeight * 0.25)) { el.classList.add('visto'); el.classList.remove('sale'); }
     else if (!e.isIntersecting) { el.classList.remove('visto'); el.classList.toggle('sale', e.boundingClientRect.top < 0); }
   }), { threshold: [0, 0.14] });
   grupos.forEach(([sel, clase]) => $$(sel).forEach(el => {
