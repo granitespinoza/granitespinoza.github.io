@@ -19,6 +19,7 @@ ALTERNOS = (
 )
 
 PARES = [
+    ('href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV</a>', 'href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download resume</a>'),
     ('<html lang="es">', '<html lang="en">'),
     ('<meta name="description" content="Granit Espinoza Salazar, software engineer en Lima: arquitectura de software, backend y pruebas. Wellnet, CTO de Psicogni y Ciencia de la Computación en UTEC.">',
      '<meta name="description" content="Granit Espinoza Salazar, software engineer in Lima, Peru: software architecture, backend and testing for startups. Wellnet, CTO at Psicogni, Computer Science at UTEC.">'),
