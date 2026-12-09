@@ -58,7 +58,7 @@ def pagina_html(d):
         partes.append('<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in p["logros"]) + '</ul></div>')
     partes.append(f'<h2>{esc(d["h_proyectos"])}</h2>')
     for p in d["proyectos"]:
-        enlace = f' | <a href="https://{p["url"]}">{esc(p["url"])}</a>' if p.get("url") else ''
+        enlace = f' | <a href="https://{p["url"]}">https://{esc(p["url"])}</a>' if p.get("url") else ''
         partes.append(f'<div class="puesto"><div><b>{esc(p["nombre"])}</b>, {esc(p["contexto"])}{enlace}</div><div>{esc(p["texto"])}</div></div>')
     partes.append(f'<h2>{esc(d["h_habilidades"])}</h2><div class="hab">')
     partes += [f'<p><b>{esc(k)}:</b> {esc(v)}</p>' for k, v in d["habilidades"]]
@@ -72,9 +72,9 @@ def pagina_html(d):
 
 
 CONTACTO = [("granit.espinoza@utec.edu.pe", "mailto:granit.espinoza@utec.edu.pe"),
-            ("granitespinoza.github.io", "https://granitespinoza.github.io/"),
-            ("linkedin.com/in/granitespinoza", "https://www.linkedin.com/in/granitespinoza/"),
-            ("github.com/granitespinoza", "https://github.com/granitespinoza")]
+            ("https://granitespinoza.github.io", "https://granitespinoza.github.io/"),
+            ("https://linkedin.com/in/granitespinoza", "https://www.linkedin.com/in/granitespinoza/"),
+            ("https://github.com/granitespinoza", "https://github.com/granitespinoza")]
 
 EN = {
     "lang": "en", "pagina": "letter", "doc": "Resume", "archivo": "Granit_Espinoza_CV_EN",
@@ -123,7 +123,7 @@ EN = {
                     ("Cloud and tools", "Docker, AWS, Vercel, Huawei Cloud, Git, GitHub"),
                     ("Architecture and delivery", "Software architecture, C4 diagrams, decision records, Scrum, code review")],
     "h_educacion": "Education",
-    "educacion": ("Universidad de Ingeniería y Tecnología (UTEC), Lima, Peru", "Bachelor of Science in Computer Science, Software Engineering specialization", "In progress"),
+    "educacion": ("Universidad de Ingeniería y Tecnología (UTEC), Lima, Peru", "Bachelor of Science in Computer Science, Software Engineering specialization", "Aug 2023 to Present"),
     "h_extra": "Certifications and activities",
     "extra": [("Certifications (21 on LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
                                                   "Intro to Machine Learning (Kaggle, 2026), Foundations of Cybersecurity (Google, 2025)"),
@@ -176,7 +176,7 @@ ES = {
                     ("Nube y herramientas", "Docker, AWS, Vercel, Huawei Cloud, Git"),
                     ("Prácticas", "Arquitectura de software (diagramas C4, registro de decisiones), Scrum, revisión de código, QA en cada cambio")],
     "h_educacion": "Educación",
-    "educacion": ("UTEC, Universidad de Ingeniería y Tecnología", "Ciencia de la Computación, especialidad en Ingeniería de Software, Lima", "En curso"),
+    "educacion": ("UTEC, Universidad de Ingeniería y Tecnología", "Ciencia de la Computación, especialidad en Ingeniería de Software, Lima", "ago. 2023 a la fecha"),
     "h_extra": "Certificaciones y actividades",
     "extra": [("Certificaciones (21 en LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
                                                    "Intro to Machine Learning (Kaggle, 2026), Foundations of Cybersecurity (Google, 2025)"),
