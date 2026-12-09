@@ -33,10 +33,13 @@ p { margin: 0 0 2.5pt; }
 .puesto { margin-bottom: 3.5pt; break-inside: avoid; }
 .cab { margin: 0; }
 .cab b { font-weight: 700; }
+.cab .org { font-weight: 600; }
+.sep { margin-left: 2.2pt; padding-left: 2.2pt; border-left: 0.5pt solid #6b7280; }
 .fecha { color: #374151; }
-.nota { margin: 0; color: #4b5563; font-style: italic; }
-ul { margin: 1pt 0 0; padding-left: 13pt; }
-li { margin: 0 0 1.2pt; }
+.nota { color: #4b5563; font-style: italic; }
+ul { margin: 1pt 0 0; padding: 0; list-style: none; }
+li { margin: 0 0 1.2pt; padding-left: 10pt; text-indent: -7pt; }
+li::before { content: "\\2022  "; }
 .lista p { margin-bottom: 1.6pt; }
 .lista b { font-weight: 700; }
 """
@@ -46,10 +49,16 @@ def esc(t):
     return html.escape(t, quote=False)
 
 
-def cabecera(*partes):
-    """Una sola línea de texto: el primer campo en negrita y el resto separado por ' | '."""
-    primero, *resto = partes
-    return f'<p class="cab"><b>{esc(primero)}</b>' + ''.join(f' | {x}' for x in resto) + '</p>'
+def cabecera(primero, *resto, clase="b"):
+    """Una línea: el primer campo en negrita y cada campo siguiente tras un separador dibujado.
+
+    El separador es un borde, no texto, y deja un hueco de 4,9 pt: más que el ancho típico de un
+    carácter (unos 4,2 pt), así que los parsers por elementos (pdf.js, OpenResume) ven campos
+    distintos, y menos que dos caracteres angostos (unos 5,8 pt), así que pdfminer los mantiene en
+    la misma línea. Si cambian la fuente o el tamaño, vuelve a probar los dos.
+    """
+    inicio = f'<b>{esc(primero)}</b>' if clase == "b" else f'<span class="org">{esc(primero)}</span>'
+    return f'<p class="cab">{inicio}' + ''.join(f'<span class="sep">{x}</span>' for x in resto) + '</p>'
 
 
 def pagina_html(d, telefono=None):
@@ -64,9 +73,9 @@ def pagina_html(d, telefono=None):
     partes.append(f'<h2>{esc(d["h_resumen"])}</h2><p>{esc(d["resumen"])}</p>')
     partes.append(f'<h2>{esc(d["h_experiencia"])}</h2>')
     for p in d["experiencia"]:
-        partes.append('<div class="puesto">' + cabecera(p["puesto"], esc(p["empresa"]), f'<span class="fecha">{esc(p["fechas"])}</span>'))
-        if p.get("nota"):
-            partes.append(f'<p class="nota">{esc(p["nota"])}</p>')
+        empresa = f'{p["empresa"]}, {p["lugar"]}'
+        linea2 = cabecera(empresa, f'<span class="nota">{esc(p["nota"])}</span>', clase="org") if p.get("nota") else cabecera(empresa, clase="org")
+        partes.append('<div class="puesto">' + cabecera(p["puesto"], f'<span class="fecha">{esc(p["fechas"])}</span>') + linea2)
         partes.append('<ul>' + ''.join(f'<li>{esc(x)}</li>' for x in p["logros"]) + '</ul></div>')
     partes.append(f'<h2>{esc(d["h_proyectos"])}</h2>')
     for p in d["proyectos"]:
@@ -79,7 +88,7 @@ def pagina_html(d, telefono=None):
     partes.append('</div>')
     escuela, lugar, fechas, titulo = d["educacion"]
     partes.append(f'<h2>{esc(d["h_educacion"])}</h2><div class="puesto">'
-                  + cabecera(escuela, esc(lugar), f'<span class="fecha">{esc(fechas)}</span>') + f'<p>{esc(titulo)}</p></div>')
+                  + cabecera(escuela, f'<span class="fecha">{esc(fechas)}</span>') + f'<p>{esc(titulo)}, {esc(lugar)}</p></div>')
     partes.append(f'<h2>{esc(d["h_extra"])}</h2><div class="lista">')
     partes += [f'<p><b>{esc(k)}:</b> {esc(v)}</p>' for k, v in d["extra"]]
     partes.append('</div></body></html>')
@@ -97,28 +106,29 @@ EN = {
     "titulo": "Full-Stack Software Engineer | TypeScript, Node.js, NestJS, PostgreSQL, React, Next.js",
     "contacto": [("Lima, Peru (UTC-5)", None)] + CONTACTO,
     "h_resumen": "Summary",
-    "resumen": "Full-stack software engineer with product-building experience across three startups in SaaS and HealthTech. Builds TypeScript "
-               "backends and REST APIs with Node.js, NestJS, Express and PostgreSQL, React and Next.js frontends, and automated tests in GitHub "
-               "Actions CI/CD. Software Engineer at Wellnet and CTO and Co-founder of Psicogni. Computer Science student at UTEC, specializing "
-               "in Software Engineering. Based in Lima, Peru (UTC-5), with U.S. business-hours overlap.",
+    "resumen": "Full-stack software engineer with product-building experience across three startups in SaaS and HealthTech. Builds REST APIs "
+               "with TypeScript, Node.js, NestJS, Express and PostgreSQL; React and Next.js frontends; Cypress tests and CI/CD with GitHub "
+               "Actions; Docker and AWS. Software Engineer at Wellnet and CTO and Co-founder of Psicogni. Computer Science student at UTEC, "
+               "specializing in Software Engineering. Based in Lima, Peru (UTC-5), overlapping U.S. Eastern business hours. Available as an "
+               "independent contractor.",
     "h_experiencia": "Experience",
     "experiencia": [
-        {"puesto": "Full-Stack Software Engineer", "empresa": "Wellnet (remote)", "fechas": "Aug 2026 - Present",
+        {"puesto": "Full-Stack Software Engineer", "empresa": "Wellnet", "lugar": "Remote", "fechas": "Aug 2026 - Present",
          "nota": "B2B corporate wellness platform in Ecuador.",
          "logros": ["Build backend features and REST APIs with NestJS and TypeScript for a remote B2B corporate wellness platform.",
                     "Built the company billing flows and the payment gateway integration.",
                     "Support the data architecture and document the system with architecture diagrams.",
                     "Diagnose and resolve production incidents (production support), with QA on every change."]},
-        {"puesto": "CTO and Co-founder", "empresa": "Psicogni, Lima, Peru", "fechas": "Jan 2026 - Present",
+        {"puesto": "CTO and Co-founder", "empresa": "Psicogni", "lugar": "Lima, Peru", "fechas": "Jan 2026 - Present",
          "nota": "Modular clinical SaaS for mental health professionals.",
          "logros": ["Technical leadership: lead product and architecture for a modular clinical SaaS covering patients, sessions, scheduling, billing and reports.",
                     "Own the product vision and the technical decisions end to end.",
                     "Build full stack with React, Next.js and TypeScript, and design the data architecture and integrations."]},
-        {"puesto": "Full-Stack Software Engineer", "empresa": "Glucky Health (remote)", "fechas": "Jun 2026 - Oct 2026",
+        {"puesto": "Full-Stack Software Engineer", "empresa": "Glucky Health", "lugar": "Remote", "fechas": "Jun 2026 - Oct 2026",
          "nota": "Digital health for medical centers in Latin America.",
          "logros": ["Built the clinical records and patient follow-up module in a TypeScript monorepo with Node.js, Express, PostgreSQL and Drizzle ORM.",
                     "Integrated automations and WhatsApp messaging, and did the data modeling for business KPIs."]},
-        {"puesto": "Web Developer (client project)", "empresa": "Jaramillo & Asociados, Huánuco, Peru", "fechas": "Jan 2026 - Mar 2026",
+        {"puesto": "Web Developer (client project)", "empresa": "Jaramillo & Asociados", "lugar": "Huánuco, Peru", "fechas": "Jan 2026 - Mar 2026",
          "logros": ["Designed and built the law firm's website, alexjaramillo.info, with React, Vite and TypeScript, deployed on Vercel."]},
     ],
     "h_proyectos": "Projects",
@@ -139,7 +149,7 @@ EN = {
                     ("Architecture and delivery", "Software architecture, C4 diagrams, architecture decision records, Scrum, code review"),
                     ("Languages", "Spanish (native), English (A2)")],
     "h_educacion": "Education",
-    "educacion": ("Universidad de Ingeniería y Tecnología (UTEC)", "Lima, Peru", "2023 - Dec 2027 (expected)",
+    "educacion": ("University of Engineering and Technology (UTEC)", "Lima, Peru", "2023 - Dec 2027 (expected)",
                   "Bachelor of Science in Computer Science, Software Engineering specialization"),
     "h_extra": "Certifications and Activities",
     "extra": [("Certifications (21 on LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
@@ -154,28 +164,28 @@ ES = {
     "titulo": "Desarrollador Full Stack e Ingeniero de Software | TypeScript, Node.js, NestJS, PostgreSQL, React",
     "contacto": [("Lima, Perú", None)] + CONTACTO,
     "h_resumen": "Perfil profesional",
-    "resumen": "Ingeniero de software full stack que construye productos de principio a fin para startups de SaaS y salud digital: backend y "
-               "APIs REST con NestJS, TypeScript y PostgreSQL, frontend con React y Next.js, y pruebas automatizadas en CI/CD con GitHub "
-               "Actions. Software engineer en Wellnet y CTO y cofundador de Psicogni. Estudiante de Ciencia de la Computación en UTEC, "
-               "con especialidad en Ingeniería de Software. Trabajo remoto desde Lima.",
+    "resumen": "Desarrollador full stack para startups de SaaS y salud digital: APIs REST con TypeScript, Node.js, NestJS y PostgreSQL; "
+               "frontend con React y Next.js; pruebas con Cypress y CI/CD con GitHub Actions; Git, Scrum, Docker y AWS. Software engineer en "
+               "Wellnet y CTO y cofundador de Psicogni. Estudiante de Ciencia de la Computación en UTEC, con especialidad en Ingeniería de "
+               "Software. Trabajo 100 % remoto desde Lima, como independiente por recibo por honorarios.",
     "h_experiencia": "Experiencia",
     "experiencia": [
-        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Wellnet (remoto)", "fechas": "agosto 2026 - actualidad",
+        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Wellnet", "lugar": "remoto", "fechas": "agosto 2026 - actualidad",
          "nota": "Plataforma B2B de bienestar corporativo en Ecuador.",
          "logros": ["Desarrollo funcionalidades de backend y APIs REST con NestJS y TypeScript.",
                     "Construí los flujos de facturación de la empresa e integré la pasarela de pagos.",
                     "Apoyo la arquitectura de datos y documento el sistema con diagramas de arquitectura.",
                     "Diagnostico y corrijo incidentes en producción, con QA en cada cambio."]},
-        {"puesto": "CTO y cofundador", "empresa": "Psicogni, Lima", "fechas": "enero 2026 - actualidad",
+        {"puesto": "CTO y cofundador", "empresa": "Psicogni", "lugar": "Lima", "fechas": "enero 2026 - actualidad",
          "nota": "SaaS clínico modular para profesionales de salud mental.",
          "logros": ["Lidero el producto y la arquitectura técnica: pacientes, sesiones, agenda, facturación y reportes.",
                     "Defino la visión de producto y las decisiones técnicas de principio a fin.",
                     "Desarrollo full stack con React, Next.js y TypeScript, y diseño la arquitectura de datos y las integraciones."]},
-        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Glucky Health (remoto)", "fechas": "junio 2026 - octubre 2026",
+        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Glucky Health", "lugar": "remoto", "fechas": "junio 2026 - octubre 2026",
          "nota": "Salud digital para centros médicos de Latinoamérica.",
          "logros": ["Construí el módulo de historia clínica y seguimiento de pacientes en un monorepo TypeScript con Node.js, Express, PostgreSQL y Drizzle ORM.",
                     "Integré automatizaciones y mensajería por WhatsApp, y modelé la base de datos para los KPI del negocio."]},
-        {"puesto": "Desarrollador web (proyecto de cliente)", "empresa": "Jaramillo & Asociados, Huánuco", "fechas": "enero 2026 - marzo 2026",
+        {"puesto": "Desarrollador web (proyecto de cliente)", "empresa": "Jaramillo & Asociados", "lugar": "Huánuco", "fechas": "enero 2026 - marzo 2026",
          "logros": ["Diseñé y construí la web del estudio, alexjaramillo.info, con React, Vite y TypeScript, desplegada en Vercel."]},
     ],
     "h_proyectos": "Proyectos",
