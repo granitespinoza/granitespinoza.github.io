@@ -134,6 +134,15 @@ servicios = """<p>I’m Granit Espinoza Salazar, a software engineer based in Pe
 <li><strong>Get a handoff:</strong> I document what changed, how to run the checks, and what is out of scope.</li>
 </ol>
 <p><strong>Engagement:</strong> Remote independent contract work from Peru. Fixed scopes and ongoing support can be discussed.</p>
+<h2>Common questions</h2>
+<h3>What are your rates?</h3>
+<p>It depends on the scope. For a clearly defined project I quote a fixed fee. For ongoing work we can discuss an hourly rate.</p>
+<h3>What time zone are you in?</h3>
+<p>Peru (UTC-5). We agree on a window for calls and keep most updates in writing.</p>
+<h3>How do you invoice?</h3>
+<p>I work as an independent contractor and issue an electronic receipt for professional services. Currency, payment method and due dates are agreed before work starts.</p>
+<h3>What happens if something breaks?</h3>
+<p>Send what happened and how to reproduce it. I fix issues in the agreed scope during the support period we set. New requests get options before any extra work.</p>
 <a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Or message me on LinkedIn</a>
 """
 ld_serv = {"@context": "https://schema.org", "@type": "ProfessionalService",
