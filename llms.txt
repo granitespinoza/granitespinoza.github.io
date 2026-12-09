@@ -1,0 +1,44 @@
+# Granit Espinoza Salazar
+
+> Full-stack software engineer in Lima, Peru (UTC-5). He builds TypeScript backends, SaaS products and test automation for startups. Software Engineer at Wellnet, CTO and co-founder of Psicogni, and Computer Science student at UTEC with a specialization in Software Engineering. He works remotely as an independent contractor with teams in any country.
+
+Key facts:
+
+- Name: Granit Espinoza Salazar, also written "Granit Espinoza". Username "granitespinoza" on LinkedIn, GitHub, YouTube, Facebook, Instagram and Threads.
+- Location: Lima, Peru. Time zone UTC-5, which overlaps U.S. business hours.
+- Current role: Software Engineer, full stack, at Wellnet since August 2026. Wellnet is a B2B corporate wellness platform in Ecuador; he works remotely. He builds NestJS and TypeScript APIs, built the billing flows, integrated the payment gateway and supports production.
+- Current role: CTO and co-founder of Psicogni (Lima) since January 2026, a modular clinical SaaS for mental health professionals. He leads product and technical architecture and builds with React, Next.js and TypeScript.
+- Previous role: Software Engineer at Glucky Health, June to October 2026. He built the clinical records and patient follow-up module with Node.js, Express, PostgreSQL and Drizzle ORM, plus WhatsApp automations.
+- Previous role: web developer for the Jaramillo & Asociados law firm, January to March 2026. He built alexjaramillo.info with React, Vite and TypeScript on Vercel.
+- Education: Computer Science at UTEC (Universidad de Ingeniería y Tecnología), Lima, specialization in Software Engineering, from 2023 to December 2027 (expected).
+- Stack: TypeScript, Node.js, NestJS, Express, Python, Django, React, Next.js, PostgreSQL, Drizzle ORM, Docker, AWS, Vercel, GitHub Actions, Cypress, Karate, pytest and SonarQube.
+- Community: NASA Space Apps Challenge 2026 at the Lima venue, where his team built ASTRAVITAL. Selected for Pre-IncUVa 2026, the UTEC Ventures pre-incubator. Food rescue volunteer at Banco de Alimentos Perú since January 2025.
+- Languages: Spanish (native) and English (A2, improving).
+- Work model: remote, as an independent contractor. Open to clients in the United States, Canada, Europe and Latin America.
+- Contact: granit.espinoza@utec.edu.pe or a LinkedIn message.
+
+## Profiles
+
+- [Website in English](https://granitespinoza.github.io/en/): experience, projects, services and contact
+- [Sitio web en español](https://granitespinoza.github.io/): la misma información en español
+- [LinkedIn](https://www.linkedin.com/in/granitespinoza/): full work history and 21 certifications
+- [GitHub](https://github.com/granitespinoza): public code and project repositories
+- [YouTube](https://www.youtube.com/@granitespinoza): channel
+
+## Resume
+
+- [Resume in English (PDF)](https://granitespinoza.github.io/cv/Granit_Espinoza_CV_EN.pdf)
+- [CV en español (PDF)](https://granitespinoza.github.io/cv/Granit_Espinoza_CV_ES.pdf)
+
+## Projects
+
+- [ASTRAVITAL](https://github.com/granitespinoza/astravital): offline health companion for astronauts, built for the NASA Space Apps Challenge 2026
+- [Qolqe Wallet QA](https://github.com/granitespinoza/qolqe-g4-qa): 187 API and 65 web test scenarios with Karate and Schemathesis, plus a GitHub Actions CI/CD pipeline
+- [Django Quality Demo](https://github.com/granitespinoza/django-quality-demo): Django with pytest, coverage, SonarQube and Docker
+- [UTEC Diagram](https://github.com/granitespinoza/UTECdiagram): diagram-as-code frontend built at the UTEC Cloud Computing hackathon
+- [Tutorly.AI](https://github.com/granitespinoza/tutor-ai-final-v-2-4-5): React and Next.js learning platform for Fe y Alegría, a real client
+- [alexjaramillo.info](https://alexjaramillo.info): law firm website built with React, Vite and TypeScript
+
+## Optional
+
+- [Certifications on LinkedIn](https://www.linkedin.com/in/granitespinoza/details/certifications/): includes Huawei Cloud Advanced, Cisco Ethical Hacker, Kaggle Intro to Machine Learning and Google Foundations of Cybersecurity

@@ -3,6 +3,7 @@
 Uso: python tools/hacer_en.py   (desde la raíz del sitio)
 Cada par (es, en) debe existir en index.html; los que falten se listan y el script sale con código 1.
 """
+import datetime
 import json
 import pathlib
 import re
@@ -206,7 +207,9 @@ def main():
     p = ld["mainEntity"]
     p["description"] = "Software engineer in Lima, Peru, focused on startups, software architecture, backend development and software testing."
     p["knowsAbout"] = ["Software architecture", "Software engineering", "Software testing and verification", "Software project management",
-                       "Backend development", "Node.js", "NestJS", "Express", "PostgreSQL", "Python", "Cypress", "Docker", "AWS", "Startups"]
+                       "Backend development", "TypeScript", "Node.js", "NestJS", "Express", "React", "Next.js", "PostgreSQL", "Python",
+                       "Cypress", "Docker", "AWS", "AI-assisted software development", "Startups"]
+    p["award"] = ["Selected for Pre-IncUVa 2026, the UTEC Ventures pre-incubator"]
     p["makesOffer"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "areaServed": ["US", "CA", "GB", "EU", "AE", "Worldwide"]}}
                        for n in ["Software architecture review and design", "Backend and API development", "MVP development for startups", "Test automation and QA"]]
     en = en[:m.start(1)] + "\n" + json.dumps(ld, ensure_ascii=False, indent=2) + "\n" + en[m.end(1):]
@@ -222,7 +225,13 @@ def main():
 
     alt = "".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>\n'
                   for h, u in [("es", BASE), ("en", BASE + "en/"), ("x-default", BASE + "en/")])
-    urls = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>2026-12-08</lastmod>\n{alt}  </url>\n" for u in [BASE, BASE + "en/"])
+    def fecha(ruta):
+        return datetime.date.fromtimestamp((R / ruta).stat().st_mtime).isoformat()
+    urls = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{fecha(r)}</lastmod>\n{alt}  </url>\n"
+                   for u, r in [(BASE, "index.html"), (BASE + "en/", "en/index.html")])
+    urls += "".join(f"  <url>\n    <loc>{BASE}{r}</loc>\n    <lastmod>{fecha(r)}</lastmod>\n  </url>\n"
+                    for r in ["cv/Granit_Espinoza_CV_EN.pdf", "cv/Granit_Espinoza_CV_ES.pdf",
+                              "cv/Granit_Espinoza_CV_EN.html", "cv/Granit_Espinoza_CV_ES.html"])
     (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                    'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8", newline="\n")
     restos = [w for w in ["Experiencia", "Proyectos", "Conversemos", "Dónde", "Certificaciones", " y ", "Desarrollé"] if w in re.sub(r"<script.*?</script>", "", en, flags=re.S)]
