@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 R = pathlib.Path(__file__).resolve().parents[1]
 FUENTE = R / "marca" / "fuentes" / "Archivo.ttf"
 FOTO = R / "img" / "granit.jpg"
+FOTO_NASA = R / "img" / "granit-nasa.jpg"  # sobre fondo azul: el polo azul combina (Granit, 2026-12-09)
 
 COBALTO = (22, 66, 181)
 PAPEL = (244, 247, 255)
@@ -37,8 +38,8 @@ def plano(w, h):
     return im
 
 
-def foto_circular(diam, borde=8):
-    f = ImageOps.fit(Image.open(FOTO).convert("RGB"), (diam, diam))
+def foto_circular(diam, borde=8, foto=FOTO):
+    f = ImageOps.fit(Image.open(foto).convert("RGB"), (diam, diam))
     mascara = Image.new("L", (diam, diam), 0)
     ImageDraw.Draw(mascara).ellipse((0, 0, diam, diam), fill=255)
     lienzo = Image.new("RGBA", (diam + 2 * borde, diam + 2 * borde), (0, 0, 0, 0))
@@ -91,11 +92,11 @@ def og():
     d.text((148, 92), "granitespinoza.github.io", font=fuente(28, 600, 106), fill=SENAL, anchor="lm")
     d.text((64, 190), "Granit", font=fuente(96), fill=PAPEL)
     d.text((64, 292), "Espinoza Salazar", font=fuente(72, 800, 112), fill=SUAVE)
-    d.text((64, 410), "Software engineer for startups", font=fuente(38, 700, 106), fill=PAPEL)
-    d.text((64, 462), "Software architecture, backend and testing", font=fuente(30, 500, 100), fill=SUAVE)
+    d.text((64, 410), "Software engineer", font=fuente(38, 700, 106), fill=PAPEL)
+    d.text((64, 462), "Backend, payments and API testing", font=fuente(30, 500, 100), fill=SUAVE)
     chips(d, 64, 530, ["Wellnet", "CTO @ Psicogni", "UTEC", "NASA Space Apps 2026"], 20)
-    f = foto_circular(300, 10)
-    im.paste(f, (w - f.width - 70, 150), f)
+    f = foto_circular(340, 10, FOTO_NASA)
+    im.paste(f, (w - f.width - 60, 130), f)
     im.save(R / "img" / "og.jpg", quality=90)
 
 
