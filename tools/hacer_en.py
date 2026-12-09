@@ -20,7 +20,10 @@ ALTERNOS = (
 )
 
 PARES = [
-    ('href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV</a>', 'href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download resume</a>'),
+    ('        <p class="rol">Software engineer full stack · Backend, pagos y pruebas de API</p>\n        <p class="intro"><strong>Wellnet:</strong> backend con NestJS. Implementé flujos de facturación e integré una pasarela de pagos.<br><strong>Psicogni:</strong> CTO y cofundador. Lidero el desarrollo de una plataforma para profesionales de salud mental.<br>Estudio Ciencia de la Computación en UTEC.</p>\n        <div class="acciones">\n          <a class="boton principal" href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV (PDF)</a>\n          <a class="boton" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">Ver perfil de LinkedIn</a>\n        </div>\n',
+     '        <p class="rol">Software engineer for startups. I work on <span class="rota" data-palabras="software architecture|backends with NestJS and PostgreSQL|frontends with React and Next.js|testing and verification">software architecture, backend, frontend and testing.</span></p>\n        <p class="intro">Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.</p>\n        <div class="acciones">\n          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">LinkedIn</a>\n          <a class="boton" href="https://github.com/granitespinoza" rel="me"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="20" height="20">GitHub</a>\n          <a class="boton" href="#contacto">Contact me</a>\n          <a class="boton" href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download resume</a>\n        </div>\n'),
+    ('<h2>Experiencia profesional</h2>', '<h2>Experience</h2>'),
+    ('Desarrollo de software para equipos de salud digital, bienestar y servicios.', 'Software for digital health, wellness and services teams.'),
     ('<html lang="es">', '<html lang="en">'),
     ('<meta name="description" content="Granit Espinoza Salazar, software engineer en Lima: arquitectura de software, backend y pruebas. Wellnet, CTO de Psicogni y Ciencia de la Computación en UTEC.">',
      '<meta name="description" content="Granit Espinoza Salazar, software engineer in Lima, Peru: software architecture, backend and testing for startups. Wellnet, CTO at Psicogni, Computer Science at UTEC.">'),
@@ -36,11 +39,6 @@ PARES = [
     ('aria-label="Secciones"', 'aria-label="Sections"'),
     ('<a href="#experiencia">Experiencia</a><a href="#stack">Stack</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>',
      '<a href="#experiencia">Experience</a><a href="#stack">Stack</a><a href="#servicios">Services</a><a href="#proyectos">Projects</a><a href="#contacto">Contact</a><a href="/" hreflang="es" lang="es">ES</a>'),
-    ('Software engineer enfocado en startups. Mi trabajo: <span class="rota" data-palabras="arquitectura de software|backend con NestJS y PostgreSQL|frontend con React y Next.js|pruebas y verificación">arquitectura de software, backend, frontend y pruebas.</span>',
-     'Software engineer for startups. I work on <span class="rota" data-palabras="software architecture|backends with NestJS and PostgreSQL|frontends with React and Next.js|testing and verification">software architecture, backend, frontend and testing.</span>'),
-    ('Software engineer en Wellnet y CTO y cofundador de Psicogni. Estudio Ciencia de la Computación en UTEC, con especialidad en Ingeniería de Software.',
-     'Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.'),
-    ('>Escribirme</a>', '>Contact me</a>'),
     ('Diagrama de contexto de Granit Espinoza Salazar con Wellnet, Psicogni, Glucky Health, UTEC y NASA Space Apps.',
      'Context diagram of Granit Espinoza Salazar with Wellnet, Psicogni, Glucky Health, UTEC and NASA Space Apps.'),
     ('Diagrama de contexto de Granit Espinoza Salazar', 'Context diagram of Granit Espinoza Salazar'),
@@ -61,8 +59,6 @@ PARES = [
     ('repositorios públicos en GitHub', 'public repositories on GitHub'),
     ('<span>certificaciones</span>', '<span>certifications</span>'),
     ('escenarios de API probados en Qolqe', 'API scenarios tested in Qolqe'),
-    ('Dónde he construido software', 'Where I have built software'),
-    ('Startups de salud, bienestar y servicios en Latinoamérica, del roadmap al deploy.', 'Health, wellness and services startups in Latin America, from roadmap to deploy.'),
     ('Ago 2026 a hoy', 'Aug 2026 to present'),
     ('Ene 2026 a hoy', 'Jan 2026 to present'),
     ('Jun a oct 2026', 'Jun to Oct 2026'),
