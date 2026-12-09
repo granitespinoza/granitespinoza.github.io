@@ -116,6 +116,8 @@ PARES = [
      "An onboard health companion for astronauts on a lunar station or a Mars base. It compares resting heart rate and bone density with each astronaut's own baseline, and keeps working when contact with Earth drops. Prototype with simulated data, built for the NASA Space Apps Challenge 2026 health monitoring challenge."),
     ('Funciona sin conexión', 'Works offline'),
     ('<b>Contexto</b>', '<b>Context</b>'),
+    ('<b>Caso</b>', '<b>Case study</b>'),
+    ('>Ver el caso</a>', '>Read the case (ES)</a>'),
     ('<b>Código</b>', '<b>Code</b>'),
     ('<b>Sitio</b>', '<b>Site</b>'),
     ('Qolqe Wallet: QA del grupo 4', 'Qolqe Wallet: group 4 QA'),
@@ -229,9 +231,11 @@ def main():
         return datetime.date.fromtimestamp((R / ruta).stat().st_mtime).isoformat()
     urls = "".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{fecha(r)}</lastmod>\n{alt}  </url>\n"
                    for u, r in [(BASE, "index.html"), (BASE + "en/", "en/index.html")])
-    urls += "".join(f"  <url>\n    <loc>{BASE}{r}</loc>\n    <lastmod>{fecha(r)}</lastmod>\n  </url>\n"
+    urls += "".join(f"  <url>\n    <loc>{BASE}{r.replace("index.html", "")}</loc>\n    <lastmod>{fecha(r)}</lastmod>\n  </url>\n"
                     for r in ["cv/Granit_Espinoza_CV_EN.pdf", "cv/Granit_Espinoza_CV_ES.pdf",
-                              "cv/Granit_Espinoza_CV_EN.html", "cv/Granit_Espinoza_CV_ES.html"])
+                              "cv/Granit_Espinoza_CV_EN.html", "cv/Granit_Espinoza_CV_ES.html",
+                              "proyectos/astravital/index.html", "proyectos/qolqe-wallet-qa/index.html",
+                              "proyectos/psicogni/index.html", "en/services/index.html"])
     (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                    'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8", newline="\n")
     restos = [w for w in ["Experiencia", "Proyectos", "Conversemos", "Dónde", "Certificaciones", " y ", "Desarrollé"] if w in re.sub(r"<script.*?</script>", "", en, flags=re.S)]

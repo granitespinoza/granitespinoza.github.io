@@ -42,3 +42,10 @@ Key facts:
 ## Optional
 
 - [Certifications on LinkedIn](https://www.linkedin.com/in/granitespinoza/details/certifications/): includes Huawei Cloud Advanced, Cisco Ethical Hacker, Kaggle Intro to Machine Learning and Google Foundations of Cybersecurity
+
+## Cases and services
+
+- [Services for U.S. teams](https://granitespinoza.github.io/en/services/): billing and payment integrations, API QA
+- [ASTRAVITAL case](https://granitespinoza.github.io/proyectos/astravital/)
+- [Qolqe Wallet QA case](https://granitespinoza.github.io/proyectos/qolqe-wallet-qa/)
+- [Psicogni case](https://granitespinoza.github.io/proyectos/psicogni/)
