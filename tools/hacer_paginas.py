@@ -42,7 +42,7 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}img/og.jpg">
+<meta property="og:image" content="{BASE}img/og.jpg?v=20261209">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <style>{ESTILO}</style>
 <script type="application/ld+json">
