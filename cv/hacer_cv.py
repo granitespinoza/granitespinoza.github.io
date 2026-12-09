@@ -128,6 +128,7 @@ EN = {
     "extra": [("Certifications (21 on LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
                                                   "Intro to Machine Learning (Kaggle, 2026), Foundations of Cybersecurity (Google, 2025)"),
               ("Startups and hackathons", "NASA Space Apps Challenge 2026, Lima. Selected for Pre-IncUVa 2026, the UTEC Ventures pre-incubator."),
+              ("Languages", "Spanish (native), English (A2)"),
               ("Volunteering", "Food rescue volunteer at Banco de Alimentos Perú since January 2025, 30+ hours of service.")],
 }
 
@@ -181,6 +182,7 @@ ES = {
     "extra": [("Certificaciones (21 en LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
                                                    "Intro to Machine Learning (Kaggle, 2026), Foundations of Cybersecurity (Google, 2025)"),
               ("Startups y hackathons", "NASA Space Apps Challenge 2026, Lima. Seleccionado en Pre-IncUVa 2026, la preincubadora de UTEC Ventures."),
+              ("Idiomas", "Español (nativo), inglés (A2)"),
               ("Voluntariado", "Rescate de alimentos en Banco de Alimentos Perú desde enero de 2025, más de 30 horas de servicio.")],
 }
 
