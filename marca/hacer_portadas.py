@@ -116,11 +116,11 @@ def facebook():
     w, h = 1640, 624
     im = plano(w, h)
     d = ImageDraw.Draw(im, "RGBA")
-    nodos(d, [(80, 80, 300, 150), (140, 260, 360, 330), (60, 440, 280, 510)])
-    nodos(d, [(1340, 80, 1560, 150), (1280, 260, 1500, 330), (1360, 440, 1580, 510)])
+    nodos(d, [(40, 70, 210, 130), (70, 270, 240, 330), (30, 470, 200, 530)])
+    nodos(d, [(1430, 70, 1600, 130), (1400, 270, 1570, 330), (1440, 470, 1610, 530)])
     c = w / 2
     d.text((c, 170), "Granit Espinoza Salazar", font=fuente(76), fill=PAPEL, anchor="ma")
-    d.text((c, 278), "Software engineer: arquitectura de software, backend y pruebas", font=fuente(36, 600, 104), fill=SUAVE, anchor="ma")
+    d.text((c, 278), "Software engineer: arquitectura de software, backend y pruebas", font=fuente(31, 600, 100), fill=SUAVE, anchor="ma")
     chips(d, c, 352, ["Wellnet", "CTO @ Psicogni", "UTEC", "NASA Space Apps 2026"], 24, "centro")
     d.text((c, 450), "granitespinoza.github.io", font=fuente(36, 700, 106), fill=SENAL, anchor="ma")
     im.save(R / "marca" / "portada_facebook.jpg", quality=92)
@@ -131,6 +131,8 @@ def youtube():
     im = plano(w, h)
     d = ImageDraw.Draw(im, "RGBA")
     c = w / 2
+    nodos(d, [(120, 560, 360, 630), (200, 700, 440, 770), (100, 840, 340, 910)])
+    nodos(d, [(2200, 560, 2440, 630), (2120, 700, 2360, 770), (2220, 840, 2460, 910)])
     logo(d, int(c - 48), 520, 96)
     d.text((c, 640), "Granit Espinoza Salazar", font=fuente(92), fill=PAPEL, anchor="ma")
     d.text((c, 760), "Software architecture, backend and testing for startups", font=fuente(44, 600, 104), fill=SUAVE, anchor="ma")
