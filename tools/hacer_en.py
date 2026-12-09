@@ -155,8 +155,8 @@ PARES = [
     ('<h3>Python y Pandas</h3>', '<h3>Python and Pandas</h3>'),
     ('Ver las 21 certificaciones en LinkedIn', 'See all 21 certifications on LinkedIn'),
     ('<h2>Conversemos</h2>', "<h2>Let's talk</h2>"),
-    ('Si construyes una startup o necesitas a alguien que piense la arquitectura y la calidad del software, escríbeme.',
-     'If you are building a startup or need someone to own the architecture and quality of your software, email me.'),
+    ('Si construyes una startup o necesitas a alguien que piense la arquitectura y la calidad del software, escríbeme. Trabajo como independiente, en remoto, con equipos de cualquier país.',
+     'If you are building a startup or need someone to own the architecture and quality of your software, email me. I work as an independent contractor, remotely, with teams in any country.'),
     ('Actualizado en diciembre de 2026. Los logos pertenecen a sus dueños.', 'Updated December 2026. Logos belong to their owners.'),
 ]
 
