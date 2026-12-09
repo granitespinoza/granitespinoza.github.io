@@ -217,6 +217,22 @@ def main():
     p["makesOffer"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "areaServed": ["US", "CA", "GB", "EU", "AE", "Worldwide"]}}
                        for n in ["Software architecture review and design", "Backend and API development", "MVP development for startups", "Test automation and QA"]]
     en = en[:m.start(1)] + "\n" + json.dumps(ld, ensure_ascii=False, indent=2) + "\n" + en[m.end(1):]
+    # Mejoras de Dot (05-MEJORAS-PORTAFOLIO, 2026-12-09), revisadas por Claude
+    for viejo, nuevo in [
+        ('<title>Granit Espinoza Salazar · Software engineer</title>', '<title>Granit Espinoza Salazar | Backend, Payments &amp; API QA</title>'),
+        ('<p class="intro">Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.</p>',
+         '<p class="intro">I build billing and payment integrations, and make API releases easier to verify. Software engineer at Wellnet and CTO and co-founder of Psicogni, based in Peru (UTC-5). Available for remote contract work with U.S. product teams.</p>'),
+        ('<div class="acciones">\n          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me">',
+         '<div class="acciones">\n          <a class="boton principal" href="/en/services/">See billing and API QA services</a>\n'
+         '          <a class="boton" href="/en/projects/qolqe-wallet-qa/">See a real QA project</a>\n'
+         '          <a class="boton" href="https://www.linkedin.com/in/granitespinoza/" rel="me">'),
+        ('<a href="/proyectos/astravital/">Read the case</a>', '<a href="/en/projects/astravital/">Read the ASTRAVITAL case study</a>'),
+        ('<a href="/proyectos/qolqe-wallet-qa/">Read the case</a>', '<a href="/en/projects/qolqe-wallet-qa/">Read the Qolqe Wallet QA case study</a>'),
+    ]:
+        assert viejo in en, viejo[:60]
+        en = en.replace(viejo, nuevo, 1)
+    m = re.search(r'<meta name="description" content="[^"]*">', en)
+    en = en[:m.start()] + '<meta name="description" content="Independent software engineer in Peru. NestJS billing and payment integrations, API test automation, and CI handoff for remote U.S. product teams.">' + en[m.end():]
     (R / "en").mkdir(exist_ok=True)
     (R / "en" / "index.html").write_text(en, encoding="utf-8", newline="\n")
 
