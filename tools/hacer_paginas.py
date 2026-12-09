@@ -25,7 +25,7 @@ footer{margin-top:56px;font-size:.9rem;opacity:.85}
 """
 
 
-def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie):
+def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, alt=None):
     destino = R / ruta / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     url = BASE + ruta + "/"
@@ -38,7 +38,7 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie):
 <meta name="description" content="{descripcion}">
 <meta name="author" content="Granit Espinoza Salazar">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article">
+{alt or ""}<meta property="og:type" content="article">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{url}">
@@ -69,6 +69,11 @@ PIE_ES = 'Granit Espinoza Salazar · software engineer en Lima, Perú · <a href
 CTA_ES = '<a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Escríbeme por LinkedIn</a>'
 
 
+def alternos(slug):
+    es, en = f"{BASE}proyectos/{slug}/", f"{BASE}en/projects/{slug}/"
+    return "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">\n' for h, u in [("es", es), ("en", en), ("x-default", en)])
+
+
 def caso(slug, nombre, descripcion, h1, parrafos, nota, enlaces):
     cuerpo = "".join(f"<p>{p}</p>\n" for p in parrafos)
     if nota:
@@ -78,7 +83,7 @@ def caso(slug, nombre, descripcion, h1, parrafos, nota, enlaces):
     cuerpo += CTA_ES
     ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": nombre, "description": descripcion,
           "inLanguage": "es", "author": PERSONA, "creator": PERSONA}
-    return pagina(f"proyectos/{slug}", "es", f"{nombre} | Granit Espinoza Salazar", descripcion, "Caso de proyecto", h1, cuerpo, ld, NAV_ES, PIE_ES)
+    return pagina(f"proyectos/{slug}", "es", f"{nombre} | Granit Espinoza Salazar", descripcion, "Caso de proyecto", h1, cuerpo, ld, NAV_ES, PIE_ES, alternos(slug))
 
 
 urls = [
@@ -112,14 +117,14 @@ PIE_EN = 'Granit Espinoza Salazar · software engineer in Peru (UTC-5), independ
 servicios = """<p>I’m Granit Espinoza Salazar, a software engineer based in Peru. I work remotely with product teams as an independent contractor. I can help you ship a billing or payment integration and leave your team with tests it can run before the next release.</p>
 <h2>Billing and payment integrations</h2>
 <p>If you need to connect a payment provider or improve an existing billing workflow, I can map the flow, implement the backend changes, and test what happens when a payment is pending, fails, or needs to be retried. You get documented behavior, test cases for the agreed scenarios, and a handoff your team can maintain.</p>
-<p>At Wellnet, I work with NestJS and TypeScript. My work there has included building business billing workflows and integrating a payment gateway. I don’t share private client code as a work sample.</p>
-<h2>API testing and release confidence</h2>
+<p>At Wellnet, I work with NestJS and TypeScript. My work there has included building business billing workflows and integrating a payment gateway. For a public example of how I document and test API workflows, see <a href="/en/projects/qolqe-wallet-qa/">Qolqe Wallet QA</a>.</p>
+<h2>API test automation and CI handoff</h2>
 <p>If your API changes faster than your test suite, I can review your OpenAPI contract, identify the workflows that matter most, and turn them into repeatable checks. I can hand over a prioritized findings list, an automated test suite for the agreed scope, and instructions to run it in CI.</p>
 <p>In <a href="https://github.com/granitespinoza/qolqe-g4-qa">Qolqe Wallet QA</a>, a university project I built with a teammate, we used Karate and Schemathesis for API checks, Cypress for browser workflows, and GitHub Actions to run checks and preserve evidence. It uses test data, not live financial transactions.</p>
 <h2>How we can work together</h2>
 <p>I take on fixed-scope projects or ongoing remote contract work. We agree on the deliverables, acceptance criteria, and handoff before I start. I share written progress updates so your team can review changes without being in the same time zone.</p>
 <p><b>Have a billing flow, payment integration, or API you need to ship with confidence?</b> Send me a note with your stack, the workflow you want to improve, and your target date.</p>
-<a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Message me on LinkedIn</a>
+<a class="cta" href="mailto:granit.espinoza@utec.edu.pe?subject=Project%20inquiry">Email me about a project</a> <a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Message me on LinkedIn</a>
 """
 ld_serv = {"@context": "https://schema.org", "@type": "ProfessionalService",
            "name": "Backend Engineering & API QA by Granit Espinoza Salazar",
@@ -129,4 +134,45 @@ ld_serv = {"@context": "https://schema.org", "@type": "ProfessionalService",
 urls.append(pagina("en/services", "en", "Backend Engineering & API QA | Granit Espinoza Salazar",
                    "Independent software engineer in Peru for remote U.S. projects. NestJS billing and payment integrations, API test automation, and CI handoff.",
                    "Services", "Backend engineering and API QA for U.S. product teams", servicios, ld_serv, NAV_EN, PIE_EN))
+
+CTA_EN = '<a class="cta" href="/en/services/">See how I can help your team</a> <a class="cta" href="mailto:granit.espinoza@utec.edu.pe?subject=Project%20inquiry">Email me about a project</a>'
+
+
+def case_en(slug, title, desc, h1, paras, note, links):
+    body = "".join(f"<p>{x}</p>\n" for x in paras)
+    if note:
+        body += f'<p class="nota">{note}</p>\n'
+    if links:
+        body += "<h2>Links</h2>\n<ul>" + "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in links) + "</ul>\n"
+    body += CTA_EN
+    ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": title.split(":")[0], "description": desc,
+          "inLanguage": "en", "author": PERSONA, "creator": PERSONA}
+    return pagina(f"en/projects/{slug}", "en", f"{title} | Granit Espinoza Salazar", desc, "Case study", h1, body, ld, NAV_EN, PIE_EN, alternos(slug))
+
+
+urls += [
+    case_en("astravital", "ASTRAVITAL: Offline Health Monitoring Prototype",
+            "A NASA Space Apps Challenge team prototype that compares simulated astronaut health readings with personal baselines, even when the connection to Earth is unavailable.",
+            "ASTRAVITAL: Health monitoring when the connection drops",
+            ["My team built ASTRAVITAL at the 2026 NASA Space Apps Challenge in Lima. We wanted to see what onboard health monitoring could look like when a crew can’t rely on a live connection to Earth.",
+             "The prototype compares resting heart rate and bone density with each astronaut’s own baseline. Using that person’s history as the reference makes it possible to see how readings change over time. The crew can still consult the information when the connection drops."],
+            "Team hackathon prototype · simulated data. Not a validated medical device or a system tested on a space mission.",
+            [("ASTRAVITAL repository", "https://github.com/granitespinoza/astravital")]),
+    case_en("qolqe-wallet-qa", "Qolqe Wallet: API and Web QA",
+            "A university QA project with repeatable API and browser checks for a digital wallet, using Karate, Schemathesis, Cypress, and GitHub Actions.",
+            "Qolqe Wallet: Repeatable API and web tests",
+            ["After a change to a digital wallet, you need to know what still works and how to reproduce a failure. In a software testing course at UTEC, my teammate Franco and I built a QA kit for Qolqe Wallet, focused on workflows such as managing contacts and requesting money.",
+             "Reviewable deliverables: test scripts, a traceability matrix, and a GitHub Actions workflow so someone else can rerun the checks and review the evidence. We used Karate for explicit API scenarios, Schemathesis to exercise the OpenAPI contract, and Cypress for browser workflows.",
+             "The project covered 187 API scenarios and 65 web scenarios, plus performance testing. These are scenario counts, not defects found or time saved."],
+            "The tests used test data and did not process real financial transactions.",
+            [("Public QA kit", "https://github.com/granitespinoza/qolqe-g4-qa"),
+             ("Scope and traceability matrix", "https://github.com/granitespinoza/qolqe-g4-qa/blob/main/docs/parte2/alcance-y-matriz.md")]),
+    case_en("psicogni", "Psicogni: Product and Architecture for Clinical Practice",
+            "How Granit Espinoza Salazar approaches product and architecture for Psicogni, a modular SaaS for mental health professionals.",
+            "Psicogni: Designing software for the work around a session",
+            ["A mental health practice involves more than sessions. Professionals also have to schedule appointments, organize patient information, track payments, and prepare reports. I co-founded Psicogni to bring those workflows into one modular product.",
+             "As co-founder and CTO since January 2026, I lead product and technical architecture. I develop with React, Next.js, and TypeScript, and design how the data model and integrations support the day-to-day work of a clinician.",
+             "The product challenge is deciding which workflows should stay separate and where they need to connect. That’s the work I bring to other SaaS projects: translating the way a team operates into software it can build and maintain."],
+            None, [("My experience", "/en/#experiencia")]),
+]
 print("\n".join(urls))
