@@ -104,13 +104,13 @@ EN = {
     "lang": "en", "pagina": "letter", "doc": "Resume", "archivo": "Granit_Espinoza_CV_EN",
     "nombre": "Granit Espinoza Salazar",
     "titulo": "Full-Stack Software Engineer | TypeScript, Node.js, NestJS, PostgreSQL, React, Next.js",
-    "contacto": [("Lima, Peru (UTC-5)", None)] + CONTACTO,
+    "contacto": [("Lima, Peru (UTC-5)", None), CONTACTO[0], ("https://granitespinoza.github.io/en", "https://granitespinoza.github.io/en/")] + CONTACTO[2:],
     "h_resumen": "Summary",
-    "resumen": "Full-stack software engineer with product-building experience across three startups in SaaS and HealthTech. Builds REST APIs "
+    "resumen": "Full-stack software engineer who builds backend features, billing and payment integrations, and automated API tests. Builds REST APIs "
                "with TypeScript, Node.js, NestJS, Express and PostgreSQL; React and Next.js frontends; Cypress tests and CI/CD with GitHub "
                "Actions; Docker and AWS. Software Engineer at Wellnet and CTO and Co-founder of Psicogni. Computer Science student at UTEC, "
-               "specializing in Software Engineering. Based in Lima, Peru (UTC-5), overlapping U.S. Eastern business hours. Available as an "
-               "independent contractor.",
+               "specializing in Software Engineering. Based in Lima, Peru (UTC-5). Available for remote work as an "
+               "independent contractor; we can agree on a window for calls.",
     "h_experiencia": "Experience",
     "experiencia": [
         {"puesto": "Full-Stack Software Engineer", "empresa": "Wellnet", "lugar": "Remote", "fechas": "Aug 2026 - Present",
@@ -134,9 +134,9 @@ EN = {
     "h_proyectos": "Projects",
     "proyectos": [
         {"nombre": "Qolqe Wallet QA", "contexto": "Software Testing and Verification, UTEC", "url": "github.com/granitespinoza/qolqe-g4-qa",
-         "texto": "Built 187 API and 65 web test scenarios with Karate and Schemathesis, plus performance tests, a GitHub Actions CI/CD pipeline and a traceability matrix."},
+         "texto": "Built with a teammate: 187 API scenarios with Karate and Schemathesis, 65 browser scenarios with Cypress, performance tests and GitHub Actions CI with a traceability matrix. Test data only."},
         {"nombre": "ASTRAVITAL", "contexto": "NASA Space Apps Challenge 2026, Lima", "url": "github.com/granitespinoza/astravital",
-         "texto": "Offline health companion for astronauts that compares resting heart rate and bone density with each astronaut's own baseline."},
+         "texto": "Team prototype: offline health companion for astronauts that compares resting heart rate and bone density with each astronaut's own baseline. Simulated data."},
         {"nombre": "Tutorly.AI", "contexto": "Software Engineering course, UTEC, 2025",
          "texto": "React and Next.js frontend of a learning platform for Fe y Alegría, a real client, delivered with Scrum."},
     ],
@@ -150,7 +150,7 @@ EN = {
                     ("Languages", "Spanish (native), English (A2)")],
     "h_educacion": "Education",
     "educacion": ("University of Engineering and Technology (UTEC)", "Lima, Peru", "2023 - Dec 2027 (expected)",
-                  "Bachelor of Science in Computer Science, Software Engineering specialization"),
+                  "Computer Science, specializing in Software Engineering (undergraduate, in progress)"),
     "h_extra": "Certifications and Activities",
     "extra": [("Certifications (21 on LinkedIn)", "Cloud Advanced: Architecture and Technologies (Huawei, 2026), Ethical Hacker (Cisco, 2026), "
                                                   "Intro to Machine Learning (Kaggle, 2026), Foundations of Cybersecurity (Google, 2025)"),
@@ -161,13 +161,13 @@ EN = {
 ES = {
     "lang": "es", "pagina": "A4", "doc": "CV", "archivo": "Granit_Espinoza_CV_ES",
     "nombre": "Granit Espinoza Salazar",
-    "titulo": "Desarrollador Full Stack e Ingeniero de Software | TypeScript, Node.js, NestJS, PostgreSQL, React",
+    "titulo": "Desarrollador Full Stack (Software Engineer) | TypeScript, Node.js, NestJS, PostgreSQL, React",
     "contacto": [("Lima, Perú", None)] + CONTACTO,
     "h_resumen": "Perfil profesional",
     "resumen": "Desarrollador full stack para startups de SaaS y salud digital: APIs REST con TypeScript, Node.js, NestJS y PostgreSQL; "
                "frontend con React y Next.js; pruebas con Cypress y CI/CD con GitHub Actions; Git, Scrum, Docker y AWS. Software engineer en "
                "Wellnet y CTO y cofundador de Psicogni. Estudiante de Ciencia de la Computación en UTEC, con especialidad en Ingeniería de "
-               "Software. Trabajo 100 % remoto desde Lima, como independiente por recibo por honorarios.",
+               "Software. Desde Lima, Perú (UTC-5); disponible para proyectos remotos como independiente, por recibo por honorarios.",
     "h_experiencia": "Experiencia",
     "experiencia": [
         {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Wellnet", "lugar": "remoto", "fechas": "agosto 2026 - actualidad",
@@ -191,9 +191,9 @@ ES = {
     "h_proyectos": "Proyectos",
     "proyectos": [
         {"nombre": "ASTRAVITAL", "contexto": "NASA Space Apps Challenge 2026, Lima", "url": "github.com/granitespinoza/astravital",
-         "texto": "Compañero de salud sin conexión para astronautas: compara el ritmo cardiaco en reposo y la densidad ósea con la línea base de cada uno."},
+         "texto": "Prototipo de equipo: compañero de salud sin conexión para astronautas que compara el ritmo cardiaco en reposo y la densidad ósea con la línea base de cada uno. Datos simulados."},
         {"nombre": "Qolqe Wallet QA", "contexto": "Pruebas y Verificación de Software, UTEC", "url": "github.com/granitespinoza/qolqe-g4-qa",
-         "texto": "187 escenarios de API y 65 web con Karate y Schemathesis, pruebas de rendimiento y un pipeline en GitHub Actions con matriz de trazabilidad."},
+         "texto": "En dupla: 187 escenarios de API con Karate y Schemathesis, 65 web con Cypress, pruebas de rendimiento y CI en GitHub Actions con matriz de trazabilidad. Datos ficticios."},
         {"nombre": "Tutorly.AI", "contexto": "curso de Ingeniería de Software, UTEC, 2025",
          "texto": "Frontend en React y Next.js de una plataforma educativa para Fe y Alegría, cliente real, entregado con Scrum."},
     ],
