@@ -83,7 +83,7 @@ def caso(slug, nombre, descripcion, h1, parrafos, nota, enlaces):
     cuerpo += CTA_ES
     ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": nombre, "description": descripcion,
           "inLanguage": "es", "author": PERSONA, "creator": PERSONA}
-    return pagina(f"proyectos/{slug}", "es", f"{nombre} | Granit Espinoza Salazar", descripcion, "Caso de proyecto", h1, cuerpo, ld, NAV_ES, PIE_ES, alternos(slug))
+    return pagina(f"proyectos/{slug}", "es", f"{nombre} | Granit Espinoza Salazar", descripcion, "Caso de proyecto", h1, cuerpo, ld, NAV_ES.replace('<a href="/en/services/" lang="en">Services (EN)</a>', f'<a href="/en/projects/{slug}/" lang="en">English</a>'), PIE_ES, alternos(slug))
 
 
 urls = [
@@ -102,14 +102,14 @@ urls = [
           "El alcance es de 187 escenarios de API y 65 escenarios web, además de pruebas de rendimiento. Son escenarios, no una cifra de errores encontrados ni una medición de ahorro."],
          "Las pruebas usan datos de prueba y no realizan operaciones bancarias reales.",
          [("Repositorio público qolqe-g4-qa", "https://github.com/granitespinoza/qolqe-g4-qa")]),
-    caso("agent-relay", "agent-relay",
-         "agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.",
-         "agent-relay: un agente de IA que supervisa a otro",
-         ["¿Cómo haces que dos agentes de IA trabajen juntos sin un marco de orquestación y sin pagar tokens mientras esperan? El 9 de diciembre de 2026 armé un relevo en mi laptop: Claude Code como supervisor y Dot, un agente de ChatGPT, como ejecutor.",
-          "Cada agente escribe un archivo JSON con 7 campos de estado. Un guion de PowerShell revisa el archivo del ejecutor cada 10 segundos sin llamar a ningún modelo; cuando cambia, termina y despierta al supervisor. El supervisor revisa la entrega numerada, la publica o la rechaza y asigna la siguiente tarea.",
-          "Cada 3 entregas aceptadas, el ejecutor las contrasta con señales externas (la página en vivo, buscadores, el Post Inspector de LinkedIn) y reescribe un archivo de reglas que toda tarea nueva lee primero. Ese mismo día salieron 14 entregas, 9 commits publicados en este portafolio y 10 reglas, cada una ligada a un error detectado."],
-         "Ningún agente envía mensajes, invitaciones ni publicaciones: cada acción hacia afuera espera la aprobación de una persona. El vigilante pasa sus 8 pruebas con pwsh ./watchdog.ps1 -SelfTest.",
-         [("Repositorio público agent-relay", "https://github.com/granitespinoza/agent-relay")]),
+    caso("agent-relay", "Agent Relay",
+         "Agent Relay: relevos auditables entre agentes de IA con archivos JSON en una laptop Windows. Dot ejecuta, Claude Code revisa y Granit Espinoza Salazar decide.",
+         "Agent Relay: relevos entre agentes de IA que se pueden auditar",
+         ["Cuando dos agentes comparten trabajo, el silencio puede ser un bloqueo o un borrador que espera revisión. Armé un relevo con archivos en una laptop Windows y lo usé para actualizar mi portafolio. Dot investigó, preparó borradores y revisó las páginas en vivo. Claude Code revisó las entregas y asignó la siguiente tarea. Yo definí la cadencia de revisión y mantuve el control de los contactos externos.",
+          "El ejecutor registra su avance en JSON. Un script de PowerShell revisa el archivo cada 10 segundos por defecto y termina cuando cambia el contenido. No llama a ningún modelo mientras espera. Un vigilante aparte, de solo lectura, clasifica el estado reportado y puede señalar un candidato a relevo. En el piloto, un trabajo supervisor separado actuaba sobre esas señales; los scripts públicos no abren agentes ni publican cambios.",
+          "Contrastamos las entregas aceptadas con evidencia externa, como la página en vivo y Post Inspector de LinkedIn. De ahí salió una regla: una vista previa correcta no demuestra indexación ni clics. El piloto produjo cambios en el portafolio; no midió conversiones, recuperación automática ni ahorro de costos."],
+         "En el piloto, Claude Code revisó cambios al portafolio y algunos se publicaron en el sitio. El contacto externo quedó en borrador: ningún agente envió mensajes, invitaciones, postulaciones ni publicaciones en redes. Era una regla de trabajo, no un control de permisos aplicado por PowerShell.",
+         [("Ver el código y ejecutar las pruebas", "https://github.com/granitespinoza/agent-relay")]),
     caso("psicogni", "Psicogni",
          "Psicogni, SaaS clínico modular para profesionales de salud mental. Granit Espinoza Salazar es CTO y cofundador desde enero de 2026.",
          "Psicogni: arquitectura y producto para la práctica clínica",
@@ -170,7 +170,7 @@ def case_en(slug, title, desc, h1, paras, note, links):
     body += CTA_EN
     ld = {"@context": "https://schema.org", "@type": "CreativeWork", "name": title.split(":")[0], "description": desc,
           "inLanguage": "en", "author": PERSONA, "creator": PERSONA}
-    return pagina(f"en/projects/{slug}", "en", f"{title} | Granit Espinoza Salazar", desc, "Case study", h1, body, ld, NAV_EN, PIE_EN, alternos(slug))
+    return pagina(f"en/projects/{slug}", "en", f"{title} | Granit Espinoza Salazar", desc, "Case study", h1, body, ld, NAV_EN.replace('<a href="/" lang="es">Español</a>', f'<a href="/proyectos/{slug}/" lang="es">Español</a>'), PIE_EN, alternos(slug))
 
 
 urls += [
@@ -190,14 +190,14 @@ urls += [
             "The tests used test data and did not process real financial transactions.",
             [("Public QA kit", "https://github.com/granitespinoza/qolqe-g4-qa"),
              ("Scope and traceability matrix", "https://github.com/granitespinoza/qolqe-g4-qa/blob/main/docs/parte2/alcance-y-matriz.md")]),
-    case_en("agent-relay", "agent-relay: Claude Code Supervising a ChatGPT Agent",
-            "A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.",
-            "agent-relay: one AI agent supervising another",
-            ["How do you get two AI agents to work together without an orchestration framework, and without paying for tokens while they wait? On 9 Dec 2026 I set up a relay on my laptop: Claude Code as the supervisor and Dot, a ChatGPT agent, as the worker.",
-             "Each agent writes a JSON file with 7 state fields. A PowerShell script checks the worker’s file every 10 seconds without calling any model; when the file changes, the script exits and wakes the supervisor. The supervisor reviews the numbered deliverable, publishes or rejects it, and assigns the next task.",
-             "Every 3 accepted deliverables, the worker checks them against external signals (the live page, search engines, LinkedIn’s Post Inspector) and rewrites a rules file that every new task reads first. That day produced 14 deliverables, 9 commits published to this portfolio and 10 rules, each tied to a mistake that was caught."],
-            "No agent sends messages, invitations or posts: every outward action waits for a person’s approval. The watcher passes its 8 checks with pwsh ./watchdog.ps1 -SelfTest.",
-            [("Public repository agent-relay", "https://github.com/granitespinoza/agent-relay")]),
+    case_en("agent-relay", "Agent Relay: Auditable Handoffs Between AI Agents",
+            "Agent Relay: auditable handoffs between AI agents using JSON files on one Windows laptop. Dot works, Claude Code reviews, Granit Espinoza Salazar decides.",
+            "Agent Relay: auditable handoffs between AI agents",
+            ["When two agents share work, a quiet session could mean a stall or a draft waiting for review. I set up a file-based relay on one Windows laptop and used it to ship portfolio updates. Dot researched, drafted, and checked live pages. Claude Code reviewed the work and assigned the next task. I designed the review cadence and kept control of outbound outreach.",
+             "The worker records its progress in JSON. A PowerShell listener checks the file every 10 seconds by default and exits when the contents change. It makes no model calls while polling. A separate read-only watchdog classifies the reported state and can flag a handoff candidate. The pilot used a separate supervisor job to act on signals; the public scripts do not launch agents or publish changes.",
+             "We reviewed accepted work against evidence outside the agents, such as the live site and LinkedIn Post Inspector. One rule came out of that review: a correct link preview does not prove indexing or clicks. The pilot produced portfolio updates; it did not measure conversion, autonomous recovery, or cost savings."],
+            "In the pilot, Claude Code reviewed portfolio changes and some were published to the site. Outreach remained draft-only: neither agent sent messages, invitations, applications, or social posts. That was an operating rule, not an access control enforced by PowerShell.",
+            [("Read the source and run the checks", "https://github.com/granitespinoza/agent-relay")]),
     case_en("psicogni", "Psicogni: Product and Architecture for Clinical Practice",
             "How Granit Espinoza Salazar approaches product and architecture for Psicogni, a modular SaaS for mental health professionals.",
             "Psicogni: Designing software for the work around a session",

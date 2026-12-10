@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-relay | Granit Espinoza Salazar</title>
-<meta name="description" content="agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.">
+<title>Agent Relay | Granit Espinoza Salazar</title>
+<meta name="description" content="Agent Relay: relevos auditables entre agentes de IA con archivos JSON en una laptop Windows. Dot ejecuta, Claude Code revisa y Granit Espinoza Salazar decide.">
 <meta name="author" content="Granit Espinoza Salazar">
 <link rel="canonical" href="https://granitespinoza.github.io/proyectos/agent-relay/">
 <link rel="alternate" hreflang="es" href="https://granitespinoza.github.io/proyectos/agent-relay/">
 <link rel="alternate" hreflang="en" href="https://granitespinoza.github.io/en/projects/agent-relay/">
 <link rel="alternate" hreflang="x-default" href="https://granitespinoza.github.io/en/projects/agent-relay/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="agent-relay | Granit Espinoza Salazar">
-<meta property="og:description" content="agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.">
+<meta property="og:title" content="Agent Relay | Granit Espinoza Salazar">
+<meta property="og:description" content="Agent Relay: relevos auditables entre agentes de IA con archivos JSON en una laptop Windows. Dot ejecuta, Claude Code revisa y Granit Espinoza Salazar decide.">
 <meta property="og:url" content="https://granitespinoza.github.io/proyectos/agent-relay/">
 <meta property="og:image" content="https://granitespinoza.github.io/img/og.jpg?v=20261209">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
@@ -33,8 +33,8 @@ footer{margin-top:56px;font-size:.9rem;opacity:.85}
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "agent-relay",
-  "description": "agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.",
+  "name": "Agent Relay",
+  "description": "Agent Relay: relevos auditables entre agentes de IA con archivos JSON en una laptop Windows. Dot ejecuta, Claude Code revisa y Granit Espinoza Salazar decide.",
   "inLanguage": "es",
   "author": {
     "@type": "Person",
@@ -54,15 +54,15 @@ footer{margin-top:56px;font-size:.9rem;opacity:.85}
 </head>
 <body>
 <div class="marco">
-<nav><a href="/">Granit Espinoza Salazar</a><a href="/#proyectos">Proyectos</a><a href="/#contacto">Contacto</a><a href="/en/services/" lang="en">Services (EN)</a></nav>
+<nav><a href="/">Granit Espinoza Salazar</a><a href="/#proyectos">Proyectos</a><a href="/#contacto">Contacto</a><a href="/en/projects/agent-relay/" lang="en">English</a></nav>
 <span class="etiqueta">Caso de proyecto</span>
-<h1>agent-relay: un agente de IA que supervisa a otro</h1>
-<p>¿Cómo haces que dos agentes de IA trabajen juntos sin un marco de orquestación y sin pagar tokens mientras esperan? El 9 de diciembre de 2026 armé un relevo en mi laptop: Claude Code como supervisor y Dot, un agente de ChatGPT, como ejecutor.</p>
-<p>Cada agente escribe un archivo JSON con 7 campos de estado. Un guion de PowerShell revisa el archivo del ejecutor cada 10 segundos sin llamar a ningún modelo; cuando cambia, termina y despierta al supervisor. El supervisor revisa la entrega numerada, la publica o la rechaza y asigna la siguiente tarea.</p>
-<p>Cada 3 entregas aceptadas, el ejecutor las contrasta con señales externas (la página en vivo, buscadores, el Post Inspector de LinkedIn) y reescribe un archivo de reglas que toda tarea nueva lee primero. Ese mismo día salieron 14 entregas, 9 commits publicados en este portafolio y 10 reglas, cada una ligada a un error detectado.</p>
-<p class="nota">Ningún agente envía mensajes, invitaciones ni publicaciones: cada acción hacia afuera espera la aprobación de una persona. El vigilante pasa sus 8 pruebas con pwsh ./watchdog.ps1 -SelfTest.</p>
+<h1>Agent Relay: relevos entre agentes de IA que se pueden auditar</h1>
+<p>Cuando dos agentes comparten trabajo, el silencio puede ser un bloqueo o un borrador que espera revisión. Armé un relevo con archivos en una laptop Windows y lo usé para actualizar mi portafolio. Dot investigó, preparó borradores y revisó las páginas en vivo. Claude Code revisó las entregas y asignó la siguiente tarea. Yo definí la cadencia de revisión y mantuve el control de los contactos externos.</p>
+<p>El ejecutor registra su avance en JSON. Un script de PowerShell revisa el archivo cada 10 segundos por defecto y termina cuando cambia el contenido. No llama a ningún modelo mientras espera. Un vigilante aparte, de solo lectura, clasifica el estado reportado y puede señalar un candidato a relevo. En el piloto, un trabajo supervisor separado actuaba sobre esas señales; los scripts públicos no abren agentes ni publican cambios.</p>
+<p>Contrastamos las entregas aceptadas con evidencia externa, como la página en vivo y Post Inspector de LinkedIn. De ahí salió una regla: una vista previa correcta no demuestra indexación ni clics. El piloto produjo cambios en el portafolio; no midió conversiones, recuperación automática ni ahorro de costos.</p>
+<p class="nota">En el piloto, Claude Code revisó cambios al portafolio y algunos se publicaron en el sitio. El contacto externo quedó en borrador: ningún agente envió mensajes, invitaciones, postulaciones ni publicaciones en redes. Era una regla de trabajo, no un control de permisos aplicado por PowerShell.</p>
 <h2>Enlaces</h2>
-<ul><li><a href="https://github.com/granitespinoza/agent-relay">Repositorio público agent-relay</a></li></ul>
+<ul><li><a href="https://github.com/granitespinoza/agent-relay">Ver el código y ejecutar las pruebas</a></li></ul>
 <a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Escríbeme por LinkedIn</a>
 <footer>Granit Espinoza Salazar · software engineer en Lima, Perú · <a href="https://www.linkedin.com/in/granitespinoza/">LinkedIn</a> · <a href="https://github.com/granitespinoza">GitHub</a></footer>
 </div>

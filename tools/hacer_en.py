@@ -20,7 +20,7 @@ ALTERNOS = (
 )
 
 PARES = [
-    ('<h3>agent-relay: un agente de IA que supervisa a otro</h3>', '<h3>agent-relay: one AI agent supervising another</h3>'),
+    ('<h3>Agent Relay: relevos auditables entre agentes de IA</h3>', '<h3>Agent Relay: auditable handoffs between AI agents</h3>'),
     ('<p>Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante que no gasta tokens y un ciclo de reglas que se corrige con señales externas. Sin enviar nada sin aprobación humana.</p>',
      '<p>Claude Code supervises a ChatGPT agent through JSON state files, a watcher that spends no tokens and a rules loop corrected by external signals. Nothing is sent without human approval.</p>'),
     ('<b>Contexto</b>Proyecto propio, diciembre de 2026', '<b>Context</b>Personal project, December 2026'),

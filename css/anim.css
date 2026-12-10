@@ -131,4 +131,5 @@ section, footer { scroll-margin-top: 70px; }
   .acciones .boton:not(.principal) { flex: 1 1 7rem; }
   #proyectos .laminas { gap: 14px; }
   #proyectos .lamina { padding: 16px; }
+  .cifras { display: none; }
 }

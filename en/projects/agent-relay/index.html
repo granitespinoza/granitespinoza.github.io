@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>agent-relay: Claude Code Supervising a ChatGPT Agent | Granit Espinoza Salazar</title>
-<meta name="description" content="A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.">
+<title>Agent Relay: Auditable Handoffs Between AI Agents | Granit Espinoza Salazar</title>
+<meta name="description" content="Agent Relay: auditable handoffs between AI agents using JSON files on one Windows laptop. Dot works, Claude Code reviews, Granit Espinoza Salazar decides.">
 <meta name="author" content="Granit Espinoza Salazar">
 <link rel="canonical" href="https://granitespinoza.github.io/en/projects/agent-relay/">
 <link rel="alternate" hreflang="es" href="https://granitespinoza.github.io/proyectos/agent-relay/">
 <link rel="alternate" hreflang="en" href="https://granitespinoza.github.io/en/projects/agent-relay/">
 <link rel="alternate" hreflang="x-default" href="https://granitespinoza.github.io/en/projects/agent-relay/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="agent-relay: Claude Code Supervising a ChatGPT Agent | Granit Espinoza Salazar">
-<meta property="og:description" content="A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.">
+<meta property="og:title" content="Agent Relay: Auditable Handoffs Between AI Agents | Granit Espinoza Salazar">
+<meta property="og:description" content="Agent Relay: auditable handoffs between AI agents using JSON files on one Windows laptop. Dot works, Claude Code reviews, Granit Espinoza Salazar decides.">
 <meta property="og:url" content="https://granitespinoza.github.io/en/projects/agent-relay/">
 <meta property="og:image" content="https://granitespinoza.github.io/img/og.jpg?v=20261209">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
@@ -33,8 +33,8 @@ footer{margin-top:56px;font-size:.9rem;opacity:.85}
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "agent-relay",
-  "description": "A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.",
+  "name": "Agent Relay",
+  "description": "Agent Relay: auditable handoffs between AI agents using JSON files on one Windows laptop. Dot works, Claude Code reviews, Granit Espinoza Salazar decides.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -54,15 +54,15 @@ footer{margin-top:56px;font-size:.9rem;opacity:.85}
 </head>
 <body>
 <div class="marco">
-<nav><a href="/en/">Granit Espinoza Salazar</a><a href="/en/#proyectos">Projects</a><a href="/en/#contacto">Contact</a><a href="/" lang="es">Español</a></nav>
+<nav><a href="/en/">Granit Espinoza Salazar</a><a href="/en/#proyectos">Projects</a><a href="/en/#contacto">Contact</a><a href="/proyectos/agent-relay/" lang="es">Español</a></nav>
 <span class="etiqueta">Case study</span>
-<h1>agent-relay: one AI agent supervising another</h1>
-<p>How do you get two AI agents to work together without an orchestration framework, and without paying for tokens while they wait? On 9 Dec 2026 I set up a relay on my laptop: Claude Code as the supervisor and Dot, a ChatGPT agent, as the worker.</p>
-<p>Each agent writes a JSON file with 7 state fields. A PowerShell script checks the worker’s file every 10 seconds without calling any model; when the file changes, the script exits and wakes the supervisor. The supervisor reviews the numbered deliverable, publishes or rejects it, and assigns the next task.</p>
-<p>Every 3 accepted deliverables, the worker checks them against external signals (the live page, search engines, LinkedIn’s Post Inspector) and rewrites a rules file that every new task reads first. That day produced 14 deliverables, 9 commits published to this portfolio and 10 rules, each tied to a mistake that was caught.</p>
-<p class="nota">No agent sends messages, invitations or posts: every outward action waits for a person’s approval. The watcher passes its 8 checks with pwsh ./watchdog.ps1 -SelfTest.</p>
+<h1>Agent Relay: auditable handoffs between AI agents</h1>
+<p>When two agents share work, a quiet session could mean a stall or a draft waiting for review. I set up a file-based relay on one Windows laptop and used it to ship portfolio updates. Dot researched, drafted, and checked live pages. Claude Code reviewed the work and assigned the next task. I designed the review cadence and kept control of outbound outreach.</p>
+<p>The worker records its progress in JSON. A PowerShell listener checks the file every 10 seconds by default and exits when the contents change. It makes no model calls while polling. A separate read-only watchdog classifies the reported state and can flag a handoff candidate. The pilot used a separate supervisor job to act on signals; the public scripts do not launch agents or publish changes.</p>
+<p>We reviewed accepted work against evidence outside the agents, such as the live site and LinkedIn Post Inspector. One rule came out of that review: a correct link preview does not prove indexing or clicks. The pilot produced portfolio updates; it did not measure conversion, autonomous recovery, or cost savings.</p>
+<p class="nota">In the pilot, Claude Code reviewed portfolio changes and some were published to the site. Outreach remained draft-only: neither agent sent messages, invitations, applications, or social posts. That was an operating rule, not an access control enforced by PowerShell.</p>
 <h2>Links</h2>
-<ul><li><a href="https://github.com/granitespinoza/agent-relay">Public repository agent-relay</a></li></ul>
+<ul><li><a href="https://github.com/granitespinoza/agent-relay">Read the source and run the checks</a></li></ul>
 <a class="cta" href="/en/services/">See how I can help your team</a> <a class="cta" href="mailto:granit.espinoza@utec.edu.pe?subject=Project%20inquiry">Email me about a project</a>
 <footer>Granit Espinoza Salazar · software engineer in Peru (UTC-5), independent contractor · <a href="https://www.linkedin.com/in/granitespinoza/">LinkedIn</a> · <a href="https://github.com/granitespinoza">GitHub</a></footer>
 </div>
