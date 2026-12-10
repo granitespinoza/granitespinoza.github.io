@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-relay | Granit Espinoza Salazar</title>
+<meta name="description" content="agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.">
+<meta name="author" content="Granit Espinoza Salazar">
+<link rel="canonical" href="https://granitespinoza.github.io/proyectos/agent-relay/">
+<link rel="alternate" hreflang="es" href="https://granitespinoza.github.io/proyectos/agent-relay/">
+<link rel="alternate" hreflang="en" href="https://granitespinoza.github.io/en/projects/agent-relay/">
+<link rel="alternate" hreflang="x-default" href="https://granitespinoza.github.io/en/projects/agent-relay/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="agent-relay | Granit Espinoza Salazar">
+<meta property="og:description" content="agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.">
+<meta property="og:url" content="https://granitespinoza.github.io/proyectos/agent-relay/">
+<meta property="og:image" content="https://granitespinoza.github.io/img/og.jpg?v=20261209">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<style>
+:root{--cobalto:#1642B5;--hondo:#0C2C7A;--papel:#F4F7FF;--senal:#FFCF3F;--trazo:rgba(196,214,255,.22)}
+*{box-sizing:border-box}body{margin:0;font-family:"Archivo","Segoe UI",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;color:var(--papel);
+background-color:var(--cobalto);background-image:linear-gradient(var(--trazo) 1px,transparent 1px),linear-gradient(90deg,var(--trazo) 1px,transparent 1px);background-size:120px 120px}
+a{color:var(--senal)}a:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
+.marco{width:min(780px,100% - 40px);margin-inline:auto;padding:28px 0 64px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}nav a{color:var(--papel);text-decoration:none}
+.etiqueta{display:inline-block;margin-top:40px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--senal)}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:.3em 0 .5em}h2{margin-top:2em}
+.nota{background:var(--hondo);border-left:4px solid var(--senal);padding:14px 18px;border-radius:8px}
+.cta{display:inline-block;margin-top:28px;background:var(--senal);color:#0A1F5C;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
+footer{margin-top:56px;font-size:.9rem;opacity:.85}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "agent-relay",
+  "description": "agent-relay: Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante sin costo de tokens y un ciclo de reglas. Proyecto de Granit Espinoza Salazar.",
+  "inLanguage": "es",
+  "author": {
+    "@type": "Person",
+    "@id": "https://granitespinoza.github.io/#granit",
+    "name": "Granit Espinoza Salazar",
+    "url": "https://granitespinoza.github.io/"
+  },
+  "creator": {
+    "@type": "Person",
+    "@id": "https://granitespinoza.github.io/#granit",
+    "name": "Granit Espinoza Salazar",
+    "url": "https://granitespinoza.github.io/"
+  },
+  "url": "https://granitespinoza.github.io/proyectos/agent-relay/"
+}
+</script>
+</head>
+<body>
+<div class="marco">
+<nav><a href="/">Granit Espinoza Salazar</a><a href="/#proyectos">Proyectos</a><a href="/#contacto">Contacto</a><a href="/en/services/" lang="en">Services (EN)</a></nav>
+<span class="etiqueta">Caso de proyecto</span>
+<h1>agent-relay: un agente de IA que supervisa a otro</h1>
+<p>¿Cómo haces que dos agentes de IA trabajen juntos sin un marco de orquestación y sin pagar tokens mientras esperan? El 9 de diciembre de 2026 armé un relevo en mi laptop: Claude Code como supervisor y Dot, un agente de ChatGPT, como ejecutor.</p>
+<p>Cada agente escribe un archivo JSON con 7 campos de estado. Un guion de PowerShell revisa el archivo del ejecutor cada 10 segundos sin llamar a ningún modelo; cuando cambia, termina y despierta al supervisor. El supervisor revisa la entrega numerada, la publica o la rechaza y asigna la siguiente tarea.</p>
+<p>Cada 3 entregas aceptadas, el ejecutor las contrasta con señales externas (la página en vivo, buscadores, el Post Inspector de LinkedIn) y reescribe un archivo de reglas que toda tarea nueva lee primero. Ese mismo día salieron 14 entregas, 9 commits publicados en este portafolio y 10 reglas, cada una ligada a un error detectado.</p>
+<p class="nota">Ningún agente envía mensajes, invitaciones ni publicaciones: cada acción hacia afuera espera la aprobación de una persona. El vigilante pasa sus 8 pruebas con pwsh ./watchdog.ps1 -SelfTest.</p>
+<h2>Enlaces</h2>
+<ul><li><a href="https://github.com/granitespinoza/agent-relay">Repositorio público agent-relay</a></li></ul>
+<a class="cta" href="https://www.linkedin.com/in/granitespinoza/">Escríbeme por LinkedIn</a>
+<footer>Granit Espinoza Salazar · software engineer en Lima, Perú · <a href="https://www.linkedin.com/in/granitespinoza/">LinkedIn</a> · <a href="https://github.com/granitespinoza">GitHub</a></footer>
+</div>
+</body>
+</html>

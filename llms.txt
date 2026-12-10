@@ -49,3 +49,4 @@ Key facts:
 - [ASTRAVITAL case](https://granitespinoza.github.io/proyectos/astravital/)
 - [Qolqe Wallet QA case](https://granitespinoza.github.io/proyectos/qolqe-wallet-qa/)
 - [Psicogni case](https://granitespinoza.github.io/proyectos/psicogni/)
+- [agent-relay case: Claude Code supervising a ChatGPT agent](https://granitespinoza.github.io/en/projects/agent-relay/) and [code](https://github.com/granitespinoza/agent-relay)

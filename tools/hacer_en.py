@@ -20,6 +20,12 @@ ALTERNOS = (
 )
 
 PARES = [
+    ('<h3>agent-relay: un agente de IA que supervisa a otro</h3>', '<h3>agent-relay: one AI agent supervising another</h3>'),
+    ('<p>Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante que no gasta tokens y un ciclo de reglas que se corrige con señales externas. Sin enviar nada sin aprobación humana.</p>',
+     '<p>Claude Code supervises a ChatGPT agent through JSON state files, a watcher that spends no tokens and a rules loop corrected by external signals. Nothing is sent without human approval.</p>'),
+    ('<b>Contexto</b>Proyecto propio, diciembre de 2026', '<b>Context</b>Personal project, December 2026'),
+    ('<a href="/proyectos/agent-relay/">Ver el caso</a>', '<a href="/en/projects/agent-relay/">Read the agent-relay case study</a>'),
+    ('"Agentes de IA", "Sistemas multiagente", ', '"AI agents", "Multi-agent systems", '),
     ('        <p class="rol">Software engineer full stack · Backend, pagos y pruebas de API</p>\n        <p class="intro"><strong>Wellnet:</strong> backend con NestJS. Implementé flujos de facturación e integré una pasarela de pagos.<br><strong>Psicogni:</strong> CTO y cofundador. Lidero el desarrollo de una plataforma para profesionales de salud mental.<br>Estudio Ciencia de la Computación en UTEC.</p>\n        <div class="acciones">\n          <a class="boton principal" href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV (PDF)</a>\n          <a class="boton" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">Ver perfil de LinkedIn</a>\n        </div>\n',
      '        <p class="rol">Software engineer for startups. I work on <span class="rota" data-palabras="software architecture|backends with NestJS and PostgreSQL|frontends with React and Next.js|testing and verification">software architecture, backend, frontend and testing.</span></p>\n        <p class="intro">Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.</p>\n        <div class="acciones">\n          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">LinkedIn</a>\n          <a class="boton" href="https://github.com/granitespinoza" rel="me"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="20" height="20">GitHub</a>\n          <a class="boton" href="#contacto">Contact me</a>\n          <a class="boton" href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download resume</a>\n        </div>\n'),
     ('<h2>Experiencia profesional</h2>', '<h2>Experience</h2>'),
@@ -208,7 +214,7 @@ def main():
     p["description"] = "Software engineer in Lima, Peru, focused on startups, software architecture, backend development and software testing."
     p["knowsAbout"] = ["Software architecture", "Software engineering", "Software testing and verification", "Software project management",
                        "Backend development", "TypeScript", "Node.js", "NestJS", "Express", "React", "Next.js", "PostgreSQL", "Python",
-                       "Cypress", "Docker", "AWS", "AI-assisted software development", "Startups"]
+                       "Cypress", "Docker", "AWS", "AI-assisted software development", "AI agents", "Multi-agent systems", "Startups"]
     p["award"] = ["Selected for Pre-IncUVa 2026, the UTEC Ventures pre-incubator"]
     p["makesOffer"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "areaServed": ["US", "CA", "GB", "EU", "AE", "Worldwide"]}}
                        for n in ["Software architecture review and design", "Backend and API development", "MVP development for startups", "Test automation and QA"]]
@@ -249,7 +255,7 @@ def main():
                     for r in ["cv/Granit_Espinoza_CV_EN.pdf", "cv/Granit_Espinoza_CV_ES.pdf",
                               "cv/Granit_Espinoza_CV_EN.html", "cv/Granit_Espinoza_CV_ES.html",
                               "proyectos/astravital/index.html", "proyectos/qolqe-wallet-qa/index.html",
-                              "proyectos/psicogni/index.html", "en/services/index.html",
+                              "proyectos/psicogni/index.html", "en/services/index.html", "proyectos/agent-relay/index.html", "en/projects/agent-relay/index.html",
                               "en/projects/astravital/index.html", "en/projects/qolqe-wallet-qa/index.html", "en/projects/psicogni/index.html"])
     (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                    'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8", newline="\n")

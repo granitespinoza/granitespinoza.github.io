@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-relay: Claude Code Supervising a ChatGPT Agent | Granit Espinoza Salazar</title>
+<meta name="description" content="A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.">
+<meta name="author" content="Granit Espinoza Salazar">
+<link rel="canonical" href="https://granitespinoza.github.io/en/projects/agent-relay/">
+<link rel="alternate" hreflang="es" href="https://granitespinoza.github.io/proyectos/agent-relay/">
+<link rel="alternate" hreflang="en" href="https://granitespinoza.github.io/en/projects/agent-relay/">
+<link rel="alternate" hreflang="x-default" href="https://granitespinoza.github.io/en/projects/agent-relay/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="agent-relay: Claude Code Supervising a ChatGPT Agent | Granit Espinoza Salazar">
+<meta property="og:description" content="A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.">
+<meta property="og:url" content="https://granitespinoza.github.io/en/projects/agent-relay/">
+<meta property="og:image" content="https://granitespinoza.github.io/img/og.jpg?v=20261209">
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+<style>
+:root{--cobalto:#1642B5;--hondo:#0C2C7A;--papel:#F4F7FF;--senal:#FFCF3F;--trazo:rgba(196,214,255,.22)}
+*{box-sizing:border-box}body{margin:0;font-family:"Archivo","Segoe UI",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;color:var(--papel);
+background-color:var(--cobalto);background-image:linear-gradient(var(--trazo) 1px,transparent 1px),linear-gradient(90deg,var(--trazo) 1px,transparent 1px);background-size:120px 120px}
+a{color:var(--senal)}a:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
+.marco{width:min(780px,100% - 40px);margin-inline:auto;padding:28px 0 64px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}nav a{color:var(--papel);text-decoration:none}
+.etiqueta{display:inline-block;margin-top:40px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--senal)}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:.3em 0 .5em}h2{margin-top:2em}
+.nota{background:var(--hondo);border-left:4px solid var(--senal);padding:14px 18px;border-radius:8px}
+.cta{display:inline-block;margin-top:28px;background:var(--senal);color:#0A1F5C;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
+footer{margin-top:56px;font-size:.9rem;opacity:.85}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "agent-relay",
+  "description": "A file-based relay where Claude Code supervises a ChatGPT agent: JSON state files, a zero-token watcher and a rules loop. Built by Granit Espinoza Salazar.",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://granitespinoza.github.io/#granit",
+    "name": "Granit Espinoza Salazar",
+    "url": "https://granitespinoza.github.io/"
+  },
+  "creator": {
+    "@type": "Person",
+    "@id": "https://granitespinoza.github.io/#granit",
+    "name": "Granit Espinoza Salazar",
+    "url": "https://granitespinoza.github.io/"
+  },
+  "url": "https://granitespinoza.github.io/en/projects/agent-relay/"
+}
+</script>
+</head>
+<body>
+<div class="marco">
+<nav><a href="/en/">Granit Espinoza Salazar</a><a href="/en/#proyectos">Projects</a><a href="/en/#contacto">Contact</a><a href="/" lang="es">Español</a></nav>
+<span class="etiqueta">Case study</span>
+<h1>agent-relay: one AI agent supervising another</h1>
+<p>How do you get two AI agents to work together without an orchestration framework, and without paying for tokens while they wait? On 9 Dec 2026 I set up a relay on my laptop: Claude Code as the supervisor and Dot, a ChatGPT agent, as the worker.</p>
+<p>Each agent writes a JSON file with 7 state fields. A PowerShell script checks the worker’s file every 10 seconds without calling any model; when the file changes, the script exits and wakes the supervisor. The supervisor reviews the numbered deliverable, publishes or rejects it, and assigns the next task.</p>
+<p>Every 3 accepted deliverables, the worker checks them against external signals (the live page, search engines, LinkedIn’s Post Inspector) and rewrites a rules file that every new task reads first. That day produced 14 deliverables, 9 commits published to this portfolio and 10 rules, each tied to a mistake that was caught.</p>
+<p class="nota">No agent sends messages, invitations or posts: every outward action waits for a person’s approval. The watcher passes its 8 checks with pwsh ./watchdog.ps1 -SelfTest.</p>
+<h2>Links</h2>
+<ul><li><a href="https://github.com/granitespinoza/agent-relay">Public repository agent-relay</a></li></ul>
+<a class="cta" href="/en/services/">See how I can help your team</a> <a class="cta" href="mailto:granit.espinoza@utec.edu.pe?subject=Project%20inquiry">Email me about a project</a>
+<footer>Granit Espinoza Salazar · software engineer in Peru (UTC-5), independent contractor · <a href="https://www.linkedin.com/in/granitespinoza/">LinkedIn</a> · <a href="https://github.com/granitespinoza">GitHub</a></footer>
+</div>
+</body>
+</html>
