@@ -114,3 +114,21 @@ section, footer { scroll-margin-top: 70px; }
 /* servicios: 4 tarjetas en 2 columnas */
 .dominios.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 32px; }
 @media (max-width: 700px) { .dominios.dos { grid-template-columns: 1fr; } }
+
+/* Celular: rediseño primera pasada (QA de Dot 22, 9 dic 2026) */
+@media (max-width: 700px) {
+  .mov .rev, .mov .nodo, .mov .enlace { opacity: 1; translate: none; transition: none; animation: none; }
+  .portada { padding-block-start: 0; }
+  .portada > .cinta { position: relative; inset: auto; }
+  section, footer { scroll-margin-top: 16px; }
+  .nombre { font-size: clamp(1.85rem, 9.5vw, 2.6rem); font-stretch: 100%; line-height: 1.06; margin-block-start: 20px; }
+  .nombre > span { overflow: visible; }
+  .portada-cuerpo { margin-block-start: 14px; gap: 20px; }
+  .rol { max-width: none; margin-block-end: 10px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .acciones .boton { min-height: 48px; justify-content: center; padding-inline: 12px; max-width: 100%; }
+  .acciones .principal { flex: 1 1 9rem; }
+  .acciones .boton:not(.principal) { flex: 1 1 7rem; }
+  #proyectos .laminas { gap: 14px; }
+  #proyectos .lamina { padding: 16px; }
+}
