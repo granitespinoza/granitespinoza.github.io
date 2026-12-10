@@ -25,6 +25,14 @@ Key facts:
 - [GitHub](https://github.com/granitespinoza): public code and project repositories
 - [YouTube](https://www.youtube.com/@granitespinoza): channel
 
+## Cases and services
+
+- Services ([EN](https://granitespinoza.github.io/en/services/)): remote independent work from Peru on NestJS billing and payment integrations, repeatable API tests, and CI handoff.
+- Agent Relay ([ES](https://granitespinoza.github.io/proyectos/agent-relay/), [EN](https://granitespinoza.github.io/en/projects/agent-relay/), [code](https://github.com/granitespinoza/agent-relay)): Granit designed a file-based coordination pilot. Dot investigated and drafted, Claude Code reviewed, and Granit retained control over outbound actions. The public scripts report status and flag possible handoffs; they do not launch agents or publish changes.
+- Qolqe Wallet QA ([ES](https://granitespinoza.github.io/proyectos/qolqe-wallet-qa/), [EN](https://granitespinoza.github.io/en/projects/qolqe-wallet-qa/)): a UTEC team project with repeatable API and browser checks, traceability and GitHub Actions; used test data, not live transactions.
+- Psicogni ([ES](https://granitespinoza.github.io/proyectos/psicogni/), [EN](https://granitespinoza.github.io/en/projects/psicogni/)): Granit co-founded this clinical SaaS and leads its product and technical architecture as CTO.
+- ASTRAVITAL ([ES](https://granitespinoza.github.io/proyectos/astravital/), [EN](https://granitespinoza.github.io/en/projects/astravital/)): a team prototype for NASA Space Apps Challenge 2026 using simulated data, not a deployed astronaut health system.
+
 ## Resume
 
 - [Resume in English (PDF)](https://granitespinoza.github.io/cv/Granit_Espinoza_CV_EN.pdf)
@@ -42,11 +50,3 @@ Key facts:
 ## Optional
 
 - [Certifications on LinkedIn](https://www.linkedin.com/in/granitespinoza/details/certifications/): includes Huawei Cloud Advanced, Cisco Ethical Hacker, Kaggle Intro to Machine Learning and Google Foundations of Cybersecurity
-
-## Cases and services
-
-- [Services for U.S. teams](https://granitespinoza.github.io/en/services/): billing and payment integrations, API QA
-- [ASTRAVITAL case](https://granitespinoza.github.io/proyectos/astravital/)
-- [Qolqe Wallet QA case](https://granitespinoza.github.io/proyectos/qolqe-wallet-qa/)
-- [Psicogni case](https://granitespinoza.github.io/proyectos/psicogni/)
-- [agent-relay case: Claude Code supervising a ChatGPT agent](https://granitespinoza.github.io/en/projects/agent-relay/) and [code](https://github.com/granitespinoza/agent-relay)
