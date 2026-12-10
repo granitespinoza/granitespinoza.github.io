@@ -65,7 +65,7 @@ PARES = [
     ('repositorios públicos en GitHub', 'public repositories on GitHub'),
     ('<span>certificaciones</span>', '<span>certifications</span>'),
     ('escenarios de API probados en Qolqe', 'API scenarios tested in Qolqe'),
-    ('Ago 2026 a hoy', 'Aug 2026 to present'),
+    ('Jul 2026 a hoy', 'Jul 2026 to present'),
     ('Ene 2026 a hoy', 'Jan 2026 to present'),
     ('Dic 2025 a oct 2026', 'Dec 2025 to Oct 2026'),
     ('<h3>Desarrollador full stack freelance</h3>', '<h3>Freelance full stack developer</h3>'),

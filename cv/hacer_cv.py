@@ -113,7 +113,7 @@ EN = {
                "independent contractor; we can agree on a window for calls.",
     "h_experiencia": "Experience",
     "experiencia": [
-        {"puesto": "Full-Stack Software Engineer", "empresa": "Wellnet", "lugar": "Remote", "fechas": "Aug 2026 - Present",
+        {"puesto": "Full-Stack Software Engineer", "empresa": "Wellnet", "lugar": "Remote", "fechas": "Jul 2026 - Present",
          "nota": "B2B corporate wellness platform in Ecuador.",
          "logros": ["Build backend features and REST APIs with NestJS and TypeScript for a remote B2B corporate wellness platform.",
                     "Built the company billing flows and the payment gateway integration.",
@@ -167,7 +167,7 @@ ES = {
                "Software. Desde Lima, Perú (UTC-5); disponible para proyectos remotos como independiente, por recibo por honorarios.",
     "h_experiencia": "Experiencia",
     "experiencia": [
-        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Wellnet", "lugar": "remoto", "fechas": "agosto 2026 - actualidad",
+        {"puesto": "Desarrollador Full Stack (Software Engineer)", "empresa": "Wellnet", "lugar": "remoto", "fechas": "julio 2026 - actualidad",
          "nota": "Plataforma B2B de bienestar corporativo en Ecuador.",
          "logros": ["Desarrollo funcionalidades de backend y APIs REST con NestJS y TypeScript.",
                     "Construí los flujos de facturación de la empresa e integré la pasarela de pagos.",
