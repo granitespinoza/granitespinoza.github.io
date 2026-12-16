@@ -85,19 +85,42 @@ def nodos(d, cajas, color=(244, 247, 255, 110)):
 
 
 def og():
-    w, h = 1200, 630
-    im = plano(w, h)
-    d = ImageDraw.Draw(im, "RGBA")
-    logo(d, 64, 60, 64)
-    d.text((148, 92), "granitespinoza.github.io", font=fuente(28, 600, 106), fill=SENAL, anchor="lm")
-    d.text((64, 190), "Granit", font=fuente(96), fill=PAPEL)
-    d.text((64, 292), "Espinoza Salazar", font=fuente(72, 800, 112), fill=SUAVE)
-    d.text((64, 410), "Software engineer", font=fuente(38, 700, 106), fill=PAPEL)
-    d.text((64, 462), "Backend, payments and API testing", font=fuente(30, 500, 100), fill=SUAVE)
-    chips(d, 64, 530, ["Wellnet", "CTO @ Psicogni", "UTEC", "NASA Space Apps 2026"], 20)
-    f = foto_circular(340, 10, FOTO_NASA)
-    im.paste(f, (w - f.width - 60, 130), f)
-    im.save(R / "img" / "og.jpg", quality=90)
+    """Compila tarjetas de enlace y los iconos a partir de la identidad del sitio."""
+    for lado in (96, 180):
+        icono = Image.new("RGB", (lado, lado), COBALTO)
+        logo(ImageDraw.Draw(icono), 0, 0, lado - 1)
+        icono.save(R / "img" / f"ge-{lado}.png")
+    tarjetas = {
+        "granit": ("Granit", "Espinoza Salazar", "Desarrollo de software", "Software engineer"),
+        "astravital": ("ASTRAVITAL", "NASA Space Apps 2026", "Salud sin conexión", "Offline health companion"),
+        "psicogni": ("Psicogni", "Software clínico", "Historia clínica digital", "Digital health records"),
+        "qolqe-wallet-qa": ("Qolqe Wallet", "QA", "Pruebas de web y API", "Web and API testing"),
+        "agent-relay": ("Agent Relay", "Claude Code + ChatGPT", "Coordinación de agentes", "Agent coordination"),
+        "services": ("Billing", "Payments & APIs", "", "Software services"),
+    }
+    foto = foto_circular(330, 8, FOTO_NASA)
+    for slug, (titulo, segundo, es, en) in tarjetas.items():
+        for lang, tema in (("es", es), ("en", en)):
+            if not tema:
+                continue
+            im = plano(1200, 630)
+            d = ImageDraw.Draw(im, "RGBA")
+            logo(d, 64, 58, 66)
+            perfil = slug == "granit"
+            firma = "Lima, Perú" if lang == "es" else "Lima, Peru"
+            if not perfil:
+                firma = "Granit Espinoza Salazar"
+            d.text((152, 92), firma, font=fuente(30, 650, 104), fill=PAPEL, anchor="lm")
+            subtitulo = "Clinical software" if lang == "en" and slug == "psicogni" else segundo
+            for texto, y, tam, color in [(titulo, 232, 102, PAPEL), (subtitulo, 332, 72, SUAVE), (tema, 444, 43, SENAL)]:
+                while d.textlength(texto, font=fuente(tam, 800, 108)) > 700:
+                    tam -= 1
+                d.text((64, y), texto, font=fuente(tam, 800, 108), fill=color, anchor="lm")
+            im.paste(foto, (790, 142), foto)
+            d.line((64, 518, 1136, 518), fill=(244, 247, 255, 100), width=2)
+            d.text((64, 560), "granitespinoza.github.io", font=fuente(28, 650, 104), fill=PAPEL, anchor="lm")
+            d.text((1136, 560), "+51 900 585 116", font=fuente(28, 650, 104), fill=PAPEL, anchor="rm")
+            im.save(R / "img" / f"{slug}-{lang}.jpg", quality=89, optimize=True)
 
 
 def linkedin():
@@ -141,6 +164,10 @@ def youtube():
     im.save(R / "marca" / "banner_youtube.jpg", quality=92)
 
 
-for hacer in (og, linkedin, facebook, youtube):
-    hacer()
-print("listo")
+if __name__ == "__main__":
+    import sys
+    og()
+    if "--web" not in sys.argv:
+        linkedin()
+        facebook()
+        youtube()
