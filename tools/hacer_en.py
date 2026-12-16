@@ -20,6 +20,9 @@ ALTERNOS = (
 )
 
 PARES = [
+    ('Yapita · Piloto de 3 meses', 'Yapita · Three-month pilot'),
+    ('Del QR de la mesa a la cocina', 'From table QR code to kitchen'),
+    ('Ver mi trayectoria en un diagrama', 'Explore my career in a diagram'),
     ('<h3>Agent Relay: relevos auditables entre agentes de IA</h3>', '<h3>Agent Relay: auditable handoffs between AI agents</h3>'),
     ('<p>Claude Code supervisa a un agente de ChatGPT con archivos de estado JSON, un vigilante que no gasta tokens y un ciclo de reglas que se corrige con señales externas. Sin enviar nada sin aprobación humana.</p>',
      '<p>Claude Code supervises a ChatGPT agent through JSON state files, a watcher that spends no tokens and a rules loop corrected by external signals. Nothing is sent without human approval.</p>'),
@@ -36,7 +39,7 @@ PARES = [
     ('<html lang="es">', '<html lang="en">'),
     (f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{BASE}en/">'),
     (f'<meta property="og:url" content="{BASE}">', f'<meta property="og:url" content="{BASE}en/">'),
-    ('content="Foto de Granit Espinoza Salazar"', 'content="Photo of Granit Espinoza Salazar"'),
+    ('content="Granit Espinoza Salazar, desarrollador de software en Lima, Perú. +51 900 585 116"', 'content="Granit Espinoza Salazar, software developer in Lima, Peru. +51 900 585 116"'),
     ('content="es_PE"', 'content="en_US"'),
     ('<a class="salto" href="#contenido">Saltar al contenido</a>', '<a class="salto" href="#contenido">Skip to content</a>'),
     ('aria-label="Secciones"', 'aria-label="Sections"'),
