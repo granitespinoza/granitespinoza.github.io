@@ -113,3 +113,40 @@
     correo.after(boton);
   }
 })();
+
+// Recorrido local de Yapita. Solo cambia la vista, sin pedidos ni cobros.
+(() => {
+  const proyecto = document.getElementById('yapita');
+  if (!proyecto) return;
+  const en = document.documentElement.lang === 'en';
+  const pasos = en ? [
+    ['Table 04', 'Quarter chicken', 'Fries and salad included', 'Add to order'],
+    ['Your order', '1 × Quarter chicken', 'Payment method · Cash', 'Send to kitchen'],
+    ['Kitchen · Table 04', 'Order received', 'Delivery code · 482', 'Mark as ready'],
+    ['Table 04', 'Your order is ready', 'Show code 482 to your server.', 'Start again']
+  ] : [
+    ['Mesa 04', '¼ de pollo a la brasa', 'Incluye papas y ensalada', 'Agregar al pedido'],
+    ['Tu pedido', '1 × ¼ de pollo a la brasa', 'Pago en efectivo', 'Enviar a cocina'],
+    ['Cocina · Mesa 04', 'Pedido recibido', 'Código de entrega · 482', 'Marcar como listo'],
+    ['Mesa 04', 'Tu pedido está listo', 'Muéstrale el código 482 al mozo.', 'Volver a empezar']
+  ];
+  const demo = document.createElement('div');
+  demo.className = 'demo-yapita';
+  demo.innerHTML = `<div class="demo-marca"><strong>yapita</strong><small>${en ? 'Demo · No real orders or charges' : 'Demo · Sin pedidos ni cobros reales'}</small></div>
+    <div class="ticket"><div aria-live="polite" aria-atomic="true"><small></small><strong></strong><span></span></div><button type="button"></button></div>`;
+  const [titulo, plato, detalle, boton] = demo.querySelectorAll('.ticket small, .ticket strong, .ticket span, button');
+  let paso = 0;
+  function pintar() {
+    const [vista, pedido, nota, accion] = pasos[paso];
+    titulo.textContent = (paso + 1) + ' / ' + pasos.length + '   ·   ' + vista;
+    plato.textContent = pedido;
+    detalle.textContent = nota;
+    boton.textContent = accion + (paso === pasos.length - 1 ? ' ↺' : ' →');
+  }
+  boton.addEventListener('click', () => {
+    paso = (paso + 1) % pasos.length;
+    pintar();
+  });
+  pintar();
+  proyecto.querySelector('p').after(demo);
+})();
