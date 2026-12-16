@@ -26,25 +26,22 @@ PARES = [
     ('<b>Contexto</b>Proyecto propio, diciembre de 2026', '<b>Context</b>Personal project, December 2026'),
     ('<a href="/proyectos/agent-relay/">Ver el caso</a>', '<a href="/en/projects/agent-relay/">Read the agent-relay case study</a>'),
     ('"Agentes de IA", "Sistemas multiagente", ', '"AI agents", "Multi-agent systems", '),
-    ('        <p class="rol">Software engineer full stack · Backend, pagos y pruebas de API</p>\n        <p class="intro"><strong>Wellnet:</strong> backend con NestJS. Implementé flujos de facturación e integré una pasarela de pagos.<br><strong>Psicogni:</strong> CTO y cofundador. Lidero el desarrollo de una plataforma para profesionales de salud mental.<br>Estudio Ciencia de la Computación en UTEC.</p>\n        <div class="acciones">\n          <a class="boton principal" href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV (PDF)</a>\n          <a class="boton" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">Ver perfil de LinkedIn</a>\n        </div>\n',
-     '        <p class="rol">Software engineer for startups. I work on <span class="rota" data-palabras="software architecture|backends with NestJS and PostgreSQL|frontends with React and Next.js|testing and verification">software architecture, backend, frontend and testing.</span></p>\n        <p class="intro">Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.</p>\n        <div class="acciones">\n          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me"><img src="img/logos/linkedin-original.svg" alt="" width="20" height="20">LinkedIn</a>\n          <a class="boton" href="https://github.com/granitespinoza" rel="me"><img class="icono-claro" src="img/logos/github-original.svg" alt="" width="20" height="20">GitHub</a>\n          <a class="boton" href="#contacto">Contact me</a>\n          <a class="boton" href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download resume</a>\n        </div>\n'),
+    ('        <p class="rol">Desarrollador de software · Pagos y API</p>\n        <p class="intro">En Wellnet desarrollo sistemas de pago y facturación. Fundé <a href="#yapita">Yapita</a> para que los clientes de restaurantes puedan pedir y pagar desde su mesa.</p>\n        <div class="acciones">\n          <a class="boton principal" href="#contacto">Hablemos de tu proyecto</a>\n          <a class="boton" href="#proyectos">Ver proyectos</a>\n          <a class="cv" href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV (PDF)</a>\n        </div>', '        <p class="rol">Software engineer · Payments and APIs</p>\n        <p class="intro">I build billing and payment systems at Wellnet. I founded <a href="#yapita">Yapita</a> so restaurant guests can order and pay from their table.</p>\n        <div class="acciones">\n          <a class="boton principal" href="#contacto">Discuss your project</a>\n          <a class="boton" href="#proyectos">View projects</a>\n          <a class="cv" href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download résumé (PDF)</a>\n        </div>'),
     ('<h2>Experiencia profesional</h2>', '<h2>Experience</h2>'),
     ('Desarrollo de software para equipos de salud digital, bienestar y servicios.', 'Software for digital health, wellness and services teams.'),
+    ('Granit Espinoza Salazar | Desarrollo de software en Perú', 'Granit Espinoza Salazar | Software Engineer in Peru'),
+    ('Desarrollador de software en Lima, Perú. Integro pagos y facturación en Wellnet y fundé Yapita, un sistema de pedidos por QR para restaurantes.', 'Software engineer in Lima, Peru. I build billing and payment integrations at Wellnet and founded Yapita, a QR ordering system for restaurants.'),
+    ('granit-es.jpg', 'granit-en.jpg'),
+    ('Trabajo remoto · Lima, Perú', 'Remote · Lima, Peru'),
     ('<html lang="es">', '<html lang="en">'),
-    ('<meta name="description" content="Granit Espinoza Salazar, software engineer en Lima: arquitectura de software, backend y pruebas. Wellnet, CTO de Psicogni y Ciencia de la Computación en UTEC.">',
-     '<meta name="description" content="Granit Espinoza Salazar, software engineer in Lima, Peru: software architecture, backend and testing for startups. Wellnet, CTO at Psicogni, Computer Science at UTEC.">'),
     (f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{BASE}en/">'),
-    ('<meta property="og:description" content="Arquitectura de software, backend y pruebas para startups. Wellnet, Psicogni y UTEC.">',
-     '<meta property="og:description" content="Software architecture, backend and testing for startups. Wellnet, Psicogni and UTEC.">'),
     (f'<meta property="og:url" content="{BASE}">', f'<meta property="og:url" content="{BASE}en/">'),
     ('content="Foto de Granit Espinoza Salazar"', 'content="Photo of Granit Espinoza Salazar"'),
     ('content="es_PE"', 'content="en_US"'),
-    ('<meta name="twitter:description" content="Arquitectura de software, backend y pruebas para startups.">',
-     '<meta name="twitter:description" content="Software architecture, backend and testing for startups.">'),
     ('<a class="salto" href="#contenido">Saltar al contenido</a>', '<a class="salto" href="#contenido">Skip to content</a>'),
     ('aria-label="Secciones"', 'aria-label="Sections"'),
-    ('<a href="#experiencia">Experiencia</a><a href="#stack">Stack</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>',
-     '<a href="#experiencia">Experience</a><a href="#stack">Stack</a><a href="#servicios">Services</a><a href="#proyectos">Projects</a><a href="#contacto">Contact</a><a href="/" hreflang="es" lang="es">ES</a>'),
+    ('<a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a><a href="/en/" hreflang="en" lang="en">EN</a>', '<a href="#servicios">Services</a><a href="#proyectos">Projects</a><a href="#experiencia">Experience</a><a href="#stack">Stack</a><a href="#contacto">Contact</a><a href="/" hreflang="es" lang="es">ES</a>'),
+    ('        <article class="lamina destacada" id="yapita">\n          <div class="cabeza-lamina"><h3>Yapita · Pedidos y pagos por QR</h3></div>\n          <p>Fundé Yapita para que los comensales puedan pedir y pagar desde la mesa. Escanean un QR, eligen sus platos y reciben un código que el equipo verifica al entregar el pedido. Cerré un piloto pagado de tres meses con una pollería de Surco.</p>\n          <div class="rotulo"><div><b>Proyecto comercial</b>Restaurantes en Lima</div><div><a href="#contacto">Consultar por Yapita</a></div></div>\n        </article>', '        <article class="lamina destacada" id="yapita">\n          <div class="cabeza-lamina"><h3>Yapita · QR ordering and payments</h3></div>\n          <p>I founded Yapita so diners can order and pay from their table. They scan a QR code, choose their dishes and receive a code that staff check when serving the order. I secured a three-month paid pilot with a restaurant in Surco, Lima.</p>\n          <div class="rotulo"><div><b>Commercial project</b>Restaurants in Lima</div><div><a href="#contacto">Ask about Yapita</a></div></div>\n        </article>'),
     ('Diagrama de contexto de Granit Espinoza Salazar con Wellnet, Psicogni, Glucky Health, UTEC y NASA Space Apps.',
      'Context diagram of Granit Espinoza Salazar with Wellnet, Psicogni, Glucky Health, UTEC and NASA Space Apps.'),
     ('Diagrama de contexto de Granit Espinoza Salazar', 'Context diagram of Granit Espinoza Salazar'),
@@ -110,7 +107,7 @@ PARES = [
     ('<li>Valido</li>', '<li>Validate</li>'),
     ('<li>Itero</li>', '<li>Iterate</li>'),
     ('<h2>Proyectos</h2>', '<h2>Projects</h2>'),
-    ('Una selección de mi GitHub. Los que son privados se indican sin enlace.', 'A selection from my GitHub. Private ones are listed without a link.'),
+    ('Del pedido en una mesa a las pruebas de una billetera digital.', 'From ordering at a restaurant to testing a digital wallet.'),
     ('Compañero de salud a bordo para astronautas en una estación lunar o una base en Marte. Compara el ritmo cardiaco en reposo y la densidad ósea con la línea base de cada astronauta, y sigue funcionando cuando la comunicación con la Tierra se corta. Prototipo con datos simulados, para el reto de monitoreo de salud de NASA Space Apps Challenge 2026.',
      "An onboard health companion for astronauts on a lunar station or a Mars base. It compares resting heart rate and bone density with each astronaut's own baseline, and keeps working when contact with Earth drops. Prototype with simulated data, built for the NASA Space Apps Challenge 2026 health monitoring challenge."),
     ('Funciona sin conexión', 'Works offline'),
@@ -120,7 +117,7 @@ PARES = [
     ('>Ver el caso</a>', '>Read the case</a>'),
     ('<b>Código</b>', '<b>Code</b>'),
     ('<b>Sitio</b>', '<b>Site</b>'),
-    ('Qolqe Wallet: QA del grupo 4', 'Qolqe Wallet: group 4 QA'),
+    ('Qolqe Wallet · Pruebas automatizadas de API y web', 'Qolqe Wallet · Automated API and browser tests'),
     ('Verificación de una billetera digital: 187 escenarios de API y 65 escenarios web, pruebas de rendimiento y un pipeline de CI/CD con la matriz de trazabilidad. Trabajo en dupla con Franco.',
      'Verification of a digital wallet: 187 API scenarios and 65 web scenarios, performance tests and a CI/CD pipeline with a traceability matrix. Built as a pair with Franco.'),
     ('Pruebas y Verificación de Software, UTEC', 'Software Testing and Verification, UTEC'),
@@ -141,7 +138,7 @@ PARES = [
     ('Web de Jaramillo &amp; Asociados', 'Jaramillo &amp; Asociados website'),
     ('Web oficial de una firma legal de Huánuco, diseñada y desarrollada de punta a punta y publicada en Vercel.',
      'Official website for a law firm in Huánuco, Peru, designed and built end to end and deployed on Vercel.'),
-    ('Cliente real, 2026', 'Real client, 2026'),
+    ('Cliente real, 2025', 'Real client, 2025'),
     ('Arquitectura de software', 'Software architecture'),
     ('<h2>Fuera del código</h2>', '<h2>Beyond code</h2>'),
     ('Hackatones, comunidad y emprendimiento.', 'Hackathons, community and entrepreneurship.'),
@@ -185,7 +182,7 @@ SERVICIOS = '''  <section class="hondo" id="servicios">
 
 
 def main():
-    en = ES
+    en = re.sub(r'  <section class="hondo" id="servicios">.*?</section>', SERVICIOS.rstrip(), ES, count=1, flags=re.S)
     faltan = [es for es, _ in PARES if es not in en]
     if faltan:
         print("FALTAN", len(faltan))
@@ -197,18 +194,13 @@ def main():
     # rutas relativas desde /en/
     en = re.sub(r'(href|src)="(img|css|js|fonts)/', r'\1="../\2/', en)
     # hreflang
-    en = en.replace(f'<link rel="canonical" href="{BASE}en/">', f'<link rel="canonical" href="{BASE}en/">\n' + ALTERNOS)
-    # servicios antes de «Beyond code»
-    ancla = '  <section class="claro" id="fuera-del-codigo">'
-    assert ancla in en
-    en = en.replace(ancla, SERVICIOS + ancla, 1)
+    # Los enlaces alternativos ya están incluidos en la portada original.
     # JSON-LD en inglés con ofertas de servicio
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', en, re.S)
     ld = json.loads(m.group(1))
     ld["inLanguage"] = "en"
-    ld["url"] = BASE + "en/"
     p = ld["mainEntity"]
-    p["description"] = "Software engineer in Lima, Peru, focused on startups, software architecture, backend development and software testing."
+    ld["url"] = BASE + "en/"
     p["knowsAbout"] = ["Software architecture", "Software engineering", "Software testing and verification", "Software project management",
                        "Backend development", "TypeScript", "Node.js", "NestJS", "Express", "React", "Next.js", "PostgreSQL", "Python",
                        "Cypress", "Docker", "AWS", "AI-assisted software development", "AI agents", "Multi-agent systems", "Startups"]
@@ -218,20 +210,11 @@ def main():
     en = en[:m.start(1)] + "\n" + json.dumps(ld, ensure_ascii=False, indent=2) + "\n" + en[m.end(1):]
     # Mejoras de Dot (05-MEJORAS-PORTAFOLIO, 2026-12-09), revisadas por Claude
     for viejo, nuevo in [
-        ('<title>Granit Espinoza Salazar · Software engineer</title>', '<title>Granit Espinoza Salazar | Backend, Payments &amp; API QA</title>'),
-        ('<p class="intro">Software engineer at Wellnet and CTO and co-founder of Psicogni. I study Computer Science at UTEC, specializing in Software Engineering. Based in Lima, Peru (UTC-5), so my workday overlaps US business hours.</p>',
-         '<p class="intro">I build billing and payment integrations, and make API releases easier to verify. Software engineer at Wellnet and CTO and co-founder of Psicogni, based in Peru (UTC-5). Available for remote contract work with U.S. product teams.</p>'),
-        ('<div class="acciones">\n          <a class="boton principal" href="https://www.linkedin.com/in/granitespinoza/" rel="me">',
-         '<div class="acciones">\n          <a class="boton principal" href="/en/services/">See billing and API QA services</a>\n'
-         '          <a class="boton" href="/en/projects/qolqe-wallet-qa/">See a real QA project</a>\n'
-         '          <a class="boton" href="https://www.linkedin.com/in/granitespinoza/" rel="me">'),
         ('<a href="/proyectos/astravital/">Read the case</a>', '<a href="/en/projects/astravital/">Read the ASTRAVITAL case study</a>'),
         ('<a href="/proyectos/qolqe-wallet-qa/">Read the case</a>', '<a href="/en/projects/qolqe-wallet-qa/">Read the Qolqe Wallet QA case study</a>'),
     ]:
         assert viejo in en, viejo[:60]
         en = en.replace(viejo, nuevo, 1)
-    m = re.search(r'<meta name="description" content="[^"]*">', en)
-    en = en[:m.start()] + '<meta name="description" content="Independent software engineer in Peru. NestJS billing and payment integrations, API test automation, and CI handoff for remote U.S. product teams.">' + en[m.end():]
     (R / "en").mkdir(exist_ok=True)
     (R / "en" / "index.html").write_text(en, encoding="utf-8", newline="\n")
 
@@ -239,7 +222,6 @@ def main():
     es = ES
     if 'hreflang="en"' not in es:
         es = es.replace(f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{BASE}">\n' + ALTERNOS)
-        es = es.replace('<a href="#contacto">Contacto</a></div>', '<a href="#contacto">Contacto</a><a href="/en/" hreflang="en" lang="en">EN</a></div>')
     (R / "index.html").write_text(es, encoding="utf-8", newline="\n")
 
     alt = "".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>\n'

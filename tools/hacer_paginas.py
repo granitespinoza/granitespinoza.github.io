@@ -29,6 +29,8 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
     destino = R / ruta / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     url = BASE + ruta + "/"
+    slug = ruta.split("/")[-1]
+    imagen = f"{BASE}img/{slug}-{lang}.jpg"
     html = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -42,7 +44,21 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{descripcion}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}img/og.jpg?v=20261209">
+<meta property="og:site_name" content="Granit Espinoza Salazar">
+<meta property="og:locale" content="{'es_PE' if lang == 'es' else 'en_US'}">
+<meta property="og:image" content="{imagen}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{titulo}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{titulo}">
+<meta name="twitter:description" content="{descripcion}">
+<meta name="twitter:image" content="{imagen}">
+<meta name="twitter:image:alt" content="{titulo}">
+<meta name="theme-color" content="#1642B5">
+<link rel="apple-touch-icon" href="/img/ge-180.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/ge-96.png">
 <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
 <style>{ESTILO}</style>
 <script type="application/ld+json">
@@ -55,7 +71,7 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
 <span class="etiqueta">{etiqueta}</span>
 <h1>{h1}</h1>
 {cuerpo}
-<footer>{pie}</footer>
+<footer>{pie}<br><a href="tel:+51900585116">+51 900 585 116</a> · <a href="https://wa.me/51900585116">WhatsApp</a></footer>
 </div>
 </body>
 </html>
