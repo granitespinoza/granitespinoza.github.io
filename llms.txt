@@ -41,7 +41,7 @@ Key facts:
 
 ## Projects
 
-- [Yapita](https://granitespinoza.github.io/#yapita): Granit founded this QR ordering and payment system for restaurants and secured a paid three-month pilot in Surco, Lima.
+- [Restaurant order routing](https://granitespinoza.github.io/#yapita): Granit founded Yapita to explore coordination between diners, kitchen staff and servers. The project is in development.
 
 - [ASTRAVITAL](https://github.com/granitespinoza/astravital): offline health companion for astronauts, built for the NASA Space Apps Challenge 2026
 - [Qolqe Wallet QA](https://github.com/granitespinoza/qolqe-g4-qa): 187 API and 65 web test scenarios with Karate and Schemathesis, plus a GitHub Actions CI/CD pipeline
