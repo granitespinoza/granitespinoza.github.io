@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="../css/marca.css">
+<style>
+body{background:var(--crema);color:var(--negro);width:1200px;height:630px;overflow:hidden;margin:0}
+.logo{position:absolute;left:66px;top:50px;width:320px}
+main{position:absolute;left:68px;top:150px;width:625px;height:310px;display:flex;flex-direction:column;justify-content:center}
+h1{white-space:pre-line;font-size:72px;line-height:1.01;margin:0 0 22px;letter-spacing:-.045em}
+strong{font:600 34px/1.25 'Plus Jakarta Sans';color:var(--verde)}
+figure{margin:0;position:absolute;right:72px;top:144px;width:426px}
+figure>img{width:100%;border-radius:26px}
+figure:before{content:'';position:absolute;inset:-6% -4% -2% 3%;transform:rotate(6deg);background:var(--verde);border-radius:38% 22% 36% 12%;z-index:-1}
+figure .lechu{position:absolute;bottom:-13%;right:-10%;width:33%}
+footer{position:absolute;bottom:48px;left:68px;right:68px;display:flex;justify-content:space-between;color:var(--azul);font-size:26px;font-weight:600;border-top:2px solid #0b0b0c44;padding-top:22px}
+</style>
+<img class="logo" src="../img/logo-horizontal-texto-negro-500w.png">
+<main><h1></h1><strong></strong></main>
+<figure><img src="../img/granit-portada.jpg"><img class="lechu" src="../img/lechu-saludando.webp"></figure>
+<footer><span>granitespinoza.github.io</span><span>+51 900 585 116</span></footer>
+<script>
+const tarjetas={
+ "perfil":["Granit\nEspinoza Salazar","Desarrollador de software","Software developer"],
+ "agent-relay":["Agent Relay","Coordinación de agentes de IA","Coordinating AI agents"],
+ "astravital":["ASTRAVITAL","Salud en el espacio sin conexión","Offline health monitoring in space"],
+ "qolqe-wallet-qa":["Qolqe Wallet","Pruebas de una billetera digital","Testing a digital wallet"],
+ "psicogni":["Psicogni","Software para profesionales de salud mental","Software for mental health professionals"],
+ "services":["Software services","","Payments, billing and automated testing"]
+};
+const [id,idioma]=location.hash.slice(1).split('/');
+const datos=tarjetas[id]||tarjetas.perfil;
+document.querySelector('h1').textContent=datos[0];
+document.querySelector('strong').textContent=datos[idioma==='en'?2:1];
+</script>
+
