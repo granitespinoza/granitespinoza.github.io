@@ -14,6 +14,46 @@
   const cinta = $('.cinta');
   const herramientas = $('.lista-stack');
   if (herramientas && matchMedia('(max-width: 650px)').matches) herramientas.open = false;
+  // Una sola fuente para las herramientas por categoría y la cinta de portada.
+  const rol = $('.perfil .rol');
+  const grupos = $$('.capas .chips').map(lista => $$('.chip', lista));
+  if (rol && grupos.length) {
+    const banda = d.createElement('div');
+    banda.className = 'banda-tech';
+    const ventana = d.createElement('div');
+    ventana.className = 'ventana-tech';
+    ventana.setAttribute('aria-hidden', 'true');
+    const pista = d.createElement('div');
+    pista.className = 'pista-tech';
+    const fila = d.createElement('ul');
+    const nombres = new Set();
+    // Intercalar categorías para que se vean varias incluso en pantallas pequeñas.
+    for (let i = 0; i < Math.max(...grupos.map(g => g.length)); i++) {
+      for (const grupo of grupos) {
+        const item = grupo[i];
+        if (!item || nombres.has(item.textContent.trim())) continue;
+        nombres.add(item.textContent.trim());
+        fila.append(item.cloneNode(true));
+      }
+    }
+    pista.append(fila, fila.cloneNode(true));
+    ventana.append(pista);
+    const control = d.createElement('button');
+    control.type = 'button';
+    const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
+    function pausar(pausa) {
+      banda.classList.toggle('pausada', pausa);
+      control.title = pausa
+        ? (ingles ? 'Play technology carousel' : 'Reproducir cinta de tecnologías')
+        : (ingles ? 'Pause technology carousel' : 'Pausar cinta de tecnologías');
+      control.setAttribute('aria-label', control.title);
+    }
+    pausar(preferencia.matches);
+    preferencia.addEventListener('change', e => pausar(e.matches));
+    control.addEventListener('click', () => pausar(!banda.classList.contains('pausada')));
+    banda.append(ventana, control);
+    rol.after(banda);
+  }
   $$('.empleo').forEach(nodo => nodo.addEventListener('toggle', () => {
     if (!nodo.open) return;
     const ficha = $('.ficha', nodo);
