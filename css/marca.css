@@ -1,0 +1,103 @@
+@font-face{font-family:Fraunces;src:url("../fonts/Fraunces-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("../fonts/PlusJakartaSans-Variable.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{
+  --negro:#0B0B0C; --crema:#F4EFE6; --verde:#2D7644; --azul:#1F4BFF;
+  --papel:var(--crema); --papel-suave:var(--crema); --tinta:var(--negro); --tinta-suave:var(--negro);
+  --claro:var(--crema); --cobalto:var(--verde); --cobalto-hondo:var(--negro);
+  --senal:var(--crema); --trazo:rgb(244 239 230 / .28);
+}
+body{font:500 1.0625rem/1.58 "Plus Jakarta Sans",sans-serif;background:var(--negro)}
+h1,h2,h3,.cifras b{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.025em}
+h2{font-size:clamp(2rem,3.2vw,2.5rem)}
+.plano,.portada.plano,.portada .cinta,.portada>.cinta.interactiva,.interactiva .menu{
+  background:var(--crema);color:var(--negro)
+}
+.portada .cinta{border-bottom:1px solid rgb(11 11 12/.14);box-shadow:none}
+.cinta .marca img{width:clamp(164px,18vw,222px);height:auto}
+.cinta .barra{padding:12px 0}
+.cinta .menu a,.cinta .abrir-menu{color:var(--negro);font-weight:600}
+.cinta .abrir-menu{border-color:var(--verde)}
+.abrir-menu::after{border-color:var(--verde)}
+.cinta .menu a:hover,.cinta .menu a[aria-current]{color:var(--verde)}
+.menu a::after,.progreso{background:var(--azul)}
+.portada::after,.lamina::before{display:none}
+.portada.plano{padding-bottom:44px}
+.portada-cuerpo{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5%;margin:clamp(50px,6vw,88px) 0 36px}
+.portada .nombre{font-size:clamp(2rem,4vw,4rem);font-size:min(8.3cqw,4rem);font-weight:700;line-height:1.1;letter-spacing:-.04em;margin:14px 0}
+.portada .nombre>span,.portada .intro,.portada .cifras span,.portada .mapa summary,.contacto .bajada,.contacto .pie{color:var(--negro)}
+.portada .intro{max-width:53ch;line-height:1.6}
+.portada .rol,.disponibilidad,.portada .mapa summary:hover,.contacto h2,.cifras b{color:var(--verde)}
+.disponibilidad span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--verde);margin-right:9px}
+.disponibilidad a,.perfil .cv,.contacto .telefono>a:first-child,.contacto .correo,.claro a{color:var(--azul)}
+.retrato{width:96%;padding:0;background:none;box-shadow:none;position:relative;isolation:isolate}
+.retrato::before{content:"";position:absolute;inset:-5% -3% -4% 4%;z-index:-1;background:var(--verde);border-radius:42% 27% 36% 20%;transform:rotate(5deg)}
+.retrato img{border-radius:24px}
+.retrato::after{content:"";position:absolute;right:-9%;bottom:-17%;width:29%;aspect-ratio:1;background:url("../img/lechu-saludando.webp") center/contain no-repeat}
+.portada .cifras,.contacto .pie{border-color:rgb(11 11 12/.2)}
+.cifras b{font-weight:650}
+.portada .mapa .escena{background:var(--negro);padding:20px;border-radius:20px}
+.boton,.copiar{font-weight:600}
+.plano .boton,.contacto .copiar{border-color:var(--negro);color:var(--negro)}
+.plano .boton.principal,.portada .acciones .principal,.hondo .boton.principal{color:white;background:var(--azul);border-color:var(--azul)}
+.plano .boton:hover,.portada .acciones .principal:hover,.hondo .boton:hover,.contacto .copiar:hover,.contacto .copiar.hecho{background:var(--verde);color:var(--crema);border-color:var(--verde)}
+.contacto .boton.principal img,.contacto .boton:hover img{filter:brightness(0) invert(1)}
+.contacto .icono-claro{filter:none}
+.plano :focus-visible,.claro :focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+.hondo :focus-visible,#proyectos :focus-visible{outline:3px solid var(--crema)}
+#servicios{background:var(--verde)}
+.dominio,.cert,.capa{background:transparent;border-color:var(--trazo)}
+.dominio h3,.lamina h3{font-size:1.5rem}
+#servicios .dominio{background:var(--crema);color:var(--negro);border:0}
+#servicios .dominio p{color:var(--negro)}
+#servicios .dominio h3{color:var(--verde)}
+#servicios .boton.principal:hover{background:var(--negro);border-color:var(--negro)}
+#proyectos{background:var(--negro);color:var(--crema)}
+#proyectos .lamina,#proyectos .rotulo{background:none;border-color:var(--trazo)}
+#proyectos .rotulo a{color:var(--crema);text-underline-offset:5px}
+#proyectos .rotulo a:hover{text-decoration-thickness:3px}
+#proyectos .icono-claro{filter:brightness(0) invert(1)}
+.linea{border-color:rgb(45 118 68/.3)}
+.hito.actual::before{background:var(--verde)}
+.contacto .marco{position:relative}
+.contacto h2{font-size:clamp(2.5rem,5vw,4rem)}
+.contacto .bajada{max-width:min(56ch,66%)}
+.contacto .marco::before{content:"";position:absolute;right:1%;top:0;width:min(29%,310px);aspect-ratio:1;background:url("../img/lechu-programando.webp") center/contain no-repeat}
+@media(max-width:960px){
+ .cinta .marca img{width:182px}
+ .portada-cuerpo{margin-top:44px}
+ .contacto .marco::before{width:22%}
+}
+@media(max-width:860px){
+ .portada-cuerpo{grid-template-columns:1fr;gap:38px}
+ .retrato{width:min(69%,320px)}
+ .portada .nombre{font-size:8.2cqw}
+ .portada .intro{max-width:50ch}
+ .contacto .marco::before{position:static;display:block;width:130px}
+ .contacto .bajada{max-width:54ch}
+}
+@media(max-width:600px){
+ .portada .nombre{font-size:11cqw}
+ .cinta .marca img{width:clamp(140px,45vw,180px)}
+ .portada .intro{font-size:1rem}
+ .disponibilidad{font-size:.8rem}
+ .perfil .disponibilidad{gap:0 10px}
+ .portada .mapa .escena{padding:6px}
+}
+
+/* Casos y servicios */
+.detalle{margin:0;background:var(--crema);color:var(--negro);line-height:1.7;overflow-wrap:anywhere}
+.detalle .marco{width:min(800px,100% - 40px);margin:auto;padding:24px 0 60px}
+.detalle nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;border-bottom:1px solid #0b0b0c33;padding-bottom:20px}
+.detalle nav a:first-child{margin-right:auto;line-height:0}
+.detalle nav img{width:195px;height:auto}
+.detalle a{color:var(--azul);text-underline-offset:4px;font-weight:600}
+.detalle nav a{color:var(--negro);text-decoration:none}
+.detalle nav a:hover{color:var(--verde)}
+.detalle .etiqueta{display:block;color:var(--verde);font-size:.84rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:52px}
+.detalle h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.1;margin:.35em 0 .7em}
+.detalle h2{font-size:2rem;margin-top:1.6em;line-height:1.2}
+.detalle .nota{border-left:4px solid var(--verde);padding:12px 22px;background:#2D764411}
+.detalle .cta{display:inline-block;margin-top:24px;background:var(--azul);color:white;padding:12px 22px;border-radius:99px;text-decoration:none}
+.detalle .cta:hover{background:var(--verde)}
+.detalle footer{border-top:1px solid #0b0b0c33;padding-top:20px;margin-top:48px;font-size:.95rem}
+@media(max-width:650px){.detalle nav a:first-child{width:100%}.detalle nav{font-size:.92rem;gap:14px}}
