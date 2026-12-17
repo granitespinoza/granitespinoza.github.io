@@ -11,15 +11,6 @@ figure>img{width:100%;border-radius:26px}
 figure:before{content:'';position:absolute;inset:-6% -4% -2% 3%;transform:rotate(6deg);background:var(--verde);border-radius:38% 22% 36% 12%;z-index:-1}
 figure .lechu{position:absolute;bottom:-13%;right:-10%;width:33%}
 footer{position:absolute;bottom:48px;left:68px;right:68px;display:flex;justify-content:space-between;color:var(--azul);font-size:26px;font-weight:600;border-top:2px solid #0b0b0c44;padding-top:22px}
-/* La zona central de 630 px también funciona como miniatura cuadrada. */
-.perfil{background:var(--verde);display:flex;align-items:center;justify-content:center;gap:86px}
-.perfil>*{display:none}
-.perfil figure{display:block;position:static;width:540px}
-.perfil figure:before,.perfil .lechu{display:none}
-.perfil figure>img{display:block;border-radius:50%;outline:12px solid var(--crema)}
-.perfil:before,.perfil:after{color:var(--crema);font:650 220px/1 Fraunces;width:210px;text-align:center}
-.perfil:before{content:"<"}
-.perfil:after{content:"/>";letter-spacing:-.09em}
 </style>
 <img class="logo" src="../img/logo-horizontal-texto-negro-500w.png">
 <main><h1></h1><strong></strong></main>
@@ -35,10 +26,6 @@ const tarjetas={
  "services":["Software services","","Payments, billing and automated testing"]
 };
 const [id,idioma]=location.hash.slice(1).split('/');
-if(id==='perfil'){
- document.body.className='perfil';
- document.querySelector('figure img').src='../img/granit.jpg';
-}
 const datos=tarjetas[id]||tarjetas.perfil;
 document.querySelector('h1').textContent=datos[0];
 document.querySelector('strong').textContent=datos[idioma==='en'?2:1];
