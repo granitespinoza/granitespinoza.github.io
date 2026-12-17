@@ -245,3 +245,24 @@ main details[open]>summary{margin-bottom:16px}
  .destacados .orbita{background-color:#1b244e}
  .destacados .caso a:before{content:"";position:absolute;inset:0}
 }
+
+/* Cinta de tecnologías de la portada */
+.banda-tech{display:flex;align-items:center;gap:6px;width:100%;min-width:0;margin:18px 0}
+.ventana-tech{flex:1;overflow:hidden;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pista-tech{display:flex;width:max-content;animation:desfile 78s linear infinite}
+.pista-tech ul{display:flex;align-items:center;gap:24px;padding:4px 24px 4px 0;margin:0;list-style:none}
+.pista-tech .chip{background:none;padding:0;gap:7px;font-size:.9rem;white-space:nowrap;color:#24362b}
+.pista-tech .chip img{width:29px;height:29px;object-fit:contain}
+.pista-tech img:is([src*=drizzle],[src*=react]){background:#25312d;padding:4px;border-radius:8px}
+.banda-tech button{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid #2d764453;background:transparent;border-radius:50%;color:var(--verde);cursor:pointer}
+.banda-tech button:before{content:"";box-sizing:border-box;width:10px;height:13px;border-inline:3px solid}
+.banda-tech.pausada button:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid;margin-left:3px}
+.banda-tech.pausada .pista-tech{animation-play-state:paused}
+@keyframes desfile{to{transform:translateX(-50%)}}
+@media(max-width:650px){
+ .portada-cuerpo{grid-template-columns:minmax(0,1fr)}
+ .banda-tech{margin:10px 0 14px}
+ .pista-tech ul{gap:18px;padding-right:18px}
+ .pista-tech .chip{font-size:.82rem}
+ .pista-tech .chip img{width:25px;height:25px}
+}
