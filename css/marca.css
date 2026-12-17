@@ -266,3 +266,19 @@ main details[open]>summary{margin-bottom:16px}
  .pista-tech .chip{font-size:.82rem}
  .pista-tech .chip img{width:25px;height:25px}
 }
+
+/* Navegación compacta para tablet y foco visible en toda la tarjeta. */
+@media(min-width:701px) and (max-width:960px){
+ .cinta .barra{flex-wrap:nowrap;gap:12px;padding:10px 0}
+ .cinta .marca img{width:clamp(148px,19vw,178px)}
+ .cinta .menu{width:auto;flex-wrap:nowrap;gap:clamp(10px,1.65vw,16px);font-size:clamp(.85rem,1.7vw,.96rem)}
+ .cinta .menu a{display:flex;align-items:center;min-height:44px}
+ .portada.plano{padding-top:72px}
+ html{scroll-padding-top:72px}
+}
+@media(max-width:650px){
+ .destacados .caso a{min-height:44px}
+ .destacados .lamina:has(a:focus-visible){outline:3px solid var(--crema);outline-offset:3px}
+ .destacados .caso a:focus-visible{outline:none}
+ .banda-tech button{width:44px;height:44px}
+}
