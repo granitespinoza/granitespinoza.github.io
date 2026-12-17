@@ -10,27 +10,14 @@ R = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://granitespinoza.github.io/"
 PERSONA = {"@type": "Person", "@id": BASE + "#granit", "name": "Granit Espinoza Salazar", "url": BASE}
 
-ESTILO = """
-:root{--cobalto:#1642B5;--hondo:#0C2C7A;--papel:#F4F7FF;--senal:#FFCF3F;--trazo:rgba(196,214,255,.22)}
-*{box-sizing:border-box}body{margin:0;font-family:"Archivo","Segoe UI",system-ui,sans-serif;font-size:1.0625rem;line-height:1.65;color:var(--papel);
-background-color:var(--cobalto);background-image:linear-gradient(var(--trazo) 1px,transparent 1px),linear-gradient(90deg,var(--trazo) 1px,transparent 1px);background-size:120px 120px}
-a{color:var(--senal)}a:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
-.marco{width:min(780px,100% - 40px);margin-inline:auto;padding:28px 0 64px}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}nav a{color:var(--papel);text-decoration:none}
-.etiqueta{display:inline-block;margin-top:40px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--senal)}
-h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin:.3em 0 .5em}h2{margin-top:2em}
-.nota{background:var(--hondo);border-left:4px solid var(--senal);padding:14px 18px;border-radius:8px}
-.cta{display:inline-block;margin-top:28px;background:var(--senal);color:#0A1F5C;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none}
-footer{margin-top:56px;font-size:.9rem;opacity:.85}
-"""
-
-
 def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, alt=None):
     destino = R / ruta / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     url = BASE + ruta + "/"
     slug = ruta.split("/")[-1]
-    imagen = f"{BASE}img/{slug}-{lang}.jpg"
+    imagen = f"{BASE}img/ges-{slug}-{lang}.png"
+    logo = '<img src="/img/logo-horizontal-texto-negro-500w.png" width="500" height="119" alt="Granit Espinoza">'
+    nav = nav.replace('>Granit Espinoza Salazar</a>', '>' + logo + '</a>', 1)
     html = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -47,7 +34,7 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
 <meta property="og:site_name" content="Granit Espinoza Salazar">
 <meta property="og:locale" content="{'es_PE' if lang == 'es' else 'en_US'}">
 <meta property="og:image" content="{imagen}">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{titulo}">
@@ -56,16 +43,16 @@ def pagina(ruta, lang, titulo, descripcion, etiqueta, h1, cuerpo, ld, nav, pie, 
 <meta name="twitter:description" content="{descripcion}">
 <meta name="twitter:image" content="{imagen}">
 <meta name="twitter:image:alt" content="{titulo}">
-<meta name="theme-color" content="#1642B5">
-<link rel="apple-touch-icon" href="/img/ge-180.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/img/ge-96.png">
-<link rel="icon" type="image/svg+xml" href="/img/logo.svg">
-<style>{ESTILO}</style>
+<meta name="theme-color" content="#F4EFE6">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48x48.png">
+<link rel="icon" href="/img/favicon.ico">
+<link rel="stylesheet" href="/css/marca.css">
 <script type="application/ld+json">
 {json.dumps(ld | {"url": url}, ensure_ascii=False, indent=2)}
 </script>
 </head>
-<body>
+<body class="detalle">
 <div class="marco">
 {nav}
 <span class="etiqueta">{etiqueta}</span>
