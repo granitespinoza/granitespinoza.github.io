@@ -4,14 +4,23 @@
   const ingles = raiz.lang === 'en';
   const $ = (s, c = d) => c.querySelector(s);
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
-  const limita = (v, a, b) => Math.min(b, Math.max(a, v));
+
 
   // ---- barra de progreso, cinta pegada y línea de tiempo ----
   const progreso = d.createElement('div');
   progreso.className = 'progreso';
   progreso.setAttribute('aria-hidden', 'true');
   d.body.prepend(progreso);
-  const cinta = $('.cinta'), linea = $('.linea');
+  const cinta = $('.cinta');
+  const herramientas = $('.lista-stack');
+  if (herramientas && matchMedia('(max-width: 650px)').matches) herramientas.open = false;
+  $$('.empleo').forEach(nodo => nodo.addEventListener('toggle', () => {
+    if (!nodo.open) return;
+    const ficha = $('.ficha', nodo);
+    if (ficha.getBoundingClientRect().bottom > innerHeight) {
+      ficha.scrollIntoView({block: 'nearest'});
+    }
+  }));
   const menu = $('.menu');
   const idioma = $('a[hreflang]', menu);
   const enlaces = $$('a[href^="#"]', menu);
@@ -75,10 +84,7 @@
         else a.removeAttribute('aria-current');
       });
     }
-    if (linea) {
-      const r = linea.getBoundingClientRect();
-      linea.style.setProperty('--avance', limita((innerHeight * 0.62 - r.top) / r.height, 0, 1).toFixed(4));
-    }
+
   };
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(alScroll); } }, { passive: true });
   addEventListener('resize', alScroll);
