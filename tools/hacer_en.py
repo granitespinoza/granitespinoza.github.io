@@ -20,6 +20,9 @@ ALTERNOS = (
 )
 
 PARES = [
+    ('<a href="/proyectos/astravital/">Salud en el espacio</a>', '<a href="/en/projects/astravital/">Health in space</a>'),
+    ('<a href="/proyectos/agent-relay/">Agentes de IA</a>', '<a href="/en/projects/agent-relay/">AI agents</a>'),
+    ('<a href="/proyectos/qolqe-wallet-qa/">Pruebas de API y web</a>', '<a href="/en/projects/qolqe-wallet-qa/">API and web testing</a>'),
     ('Hackatón · Lima, Perú', 'Hackathon · Lima, Peru'),
     ('Con mi equipo desarrollé ASTRAVITAL, un prototipo para monitorear la salud de astronautas sin conexión.', 'My team and I built ASTRAVITAL, a prototype for monitoring astronaut health offline.'),
     ('<a href="/proyectos/astravital/">Ver ASTRAVITAL</a>', '<a href="/en/projects/astravital/">Explore ASTRAVITAL</a>'),
@@ -36,14 +39,13 @@ PARES = [
     ('Ver 6 certificaciones', 'View 6 certifications'),
 
     ('<h3>Agent Relay</h3>', '<h3>Agent Relay</h3>'),
-    ('<a href="/proyectos/agent-relay/">Ver el caso</a>', '<a href="/en/projects/agent-relay/">Read the agent-relay case study</a>'),
     ('"Agentes de IA", "Sistemas multiagente", ', '"AI agents", "Multi-agent systems", '),
     ('        <p class="rol">Desarrollador de software</p>\n        <p class="intro">Construyo aplicaciones web. En Wellnet, desarrollo los sistemas de pagos y facturación.</p>\n        <div class="acciones">\n          <a class="boton principal" href="#contacto">Hablemos</a>\n          <a class="boton" href="#proyectos">Ver proyectos</a>\n          <a class="cv" href="/cv/Granit_Espinoza_CV_ES.pdf" download>Descargar CV</a>\n        </div>', '        <p class="rol">Software developer</p>\n        <p class="intro">I build web apps. At Wellnet, I develop payment and billing systems.</p>\n        <div class="acciones">\n          <a class="boton principal" href="#contacto">Get in touch</a>\n          <a class="boton" href="#proyectos">View projects</a>\n          <a class="cv" href="/cv/Granit_Espinoza_CV_EN.pdf" download>Download résumé</a>\n        </div>'),
     ('Granit Espinoza Salazar | Desarrollo de software en Perú', 'Granit Espinoza Salazar | Software Engineer in Peru'),
     ('Desarrollador de software en Lima, Perú. Desarrollo aplicaciones web, integro pagos y facturación y automatizo pruebas de software.', 'Software engineer in Lima, Peru. I build web applications, integrate payment and billing systems, and automate software tests.'),
     ('perfil-es.png', 'perfil-en.png'),
     ('content="Granit Espinoza Salazar, desarrollador de software en Lima, Perú. +51 900 585 116"', 'content="Granit Espinoza Salazar, software developer in Lima, Peru. +51 900 585 116"'),
-    ('Trabajo remoto · Lima, Perú', 'Remote · Lima, Peru'),
+    ('Trabajo remoto - Lima - Huánuco', 'Remote - Lima - Huánuco'),
     ('<html lang="es">', '<html lang="en">'),
     (f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{BASE}en/">'),
     (f'<meta property="og:url" content="{BASE}">', f'<meta property="og:url" content="{BASE}en/">'),
@@ -96,7 +98,6 @@ PARES = [
     ('Tres proyectos destacados.', 'Three featured projects.'),
     ('<b>Contexto</b>', '<b>Context</b>'),
     ('<a href="/proyectos/psicogni/">Ver el caso de Psicogni</a>', '<a href="/en/projects/psicogni/">Read the Psicogni case</a>'),
-    ('>Ver el caso</a>', '>Read the case</a>'),
     ('<b>Código</b>', '<b>Code</b>'),
     ('<b>Sitio</b>', '<b>Site</b>'),
     ('Qolqe Wallet', 'Qolqe Wallet'),
@@ -187,13 +188,6 @@ def main():
     p["makesOffer"] = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "areaServed": ["US", "CA", "GB", "EU", "AE", "Worldwide"]}}
                        for n in ["Software architecture review and design", "Backend and API development", "MVP development for startups", "Test automation and QA"]]
     en = en[:m.start(1)] + "\n" + json.dumps(ld, ensure_ascii=False, indent=2) + "\n" + en[m.end(1):]
-    # Mejoras de Dot (05-MEJORAS-PORTAFOLIO, 2026-12-09), revisadas por Claude
-    for viejo, nuevo in [
-        ('<a href="/proyectos/astravital/">Read the case</a>', '<a href="/en/projects/astravital/">Read the ASTRAVITAL case study</a>'),
-        ('<a href="/proyectos/qolqe-wallet-qa/">Read the case</a>', '<a href="/en/projects/qolqe-wallet-qa/">Read the Qolqe Wallet QA case study</a>'),
-    ]:
-        assert viejo in en, viejo[:60]
-        en = en.replace(viejo, nuevo, 1)
     (R / "en").mkdir(exist_ok=True)
     (R / "en" / "index.html").write_text(en, encoding="utf-8", newline="\n")
 
