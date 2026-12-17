@@ -48,9 +48,19 @@
         : (ingles ? 'Pause technology carousel' : 'Pausar cinta de tecnologías');
       control.setAttribute('aria-label', control.title);
     }
-    pausar(preferencia.matches);
-    preferencia.addEventListener('change', e => pausar(e.matches));
-    control.addEventListener('click', () => pausar(!banda.classList.contains('pausada')));
+    function ajustarVelocidad() {
+      pista.style.animationDuration = preferencia.matches ? '150s' : '78s';
+    }
+    ajustarVelocidad();
+    preferencia.addEventListener('change', ajustarVelocidad);
+    let detenida = false;
+    try { detenida = localStorage.getItem('banda-pausada') === '1'; } catch {}
+    pausar(detenida);
+    control.addEventListener('click', () => {
+      detenida = !detenida;
+      pausar(detenida);
+      try { localStorage.setItem('banda-pausada', detenida ? '1' : '0'); } catch {}
+    });
     banda.append(ventana, control);
     rol.after(banda);
   }
