@@ -20,11 +20,14 @@ ALTERNOS = (
 )
 
 PARES = [
+    ('Hackatón · Lima, Perú', 'Hackathon · Lima, Peru'),
+    ('Con mi equipo desarrollé ASTRAVITAL, un prototipo para monitorear la salud de astronautas sin conexión.', 'My team and I built ASTRAVITAL, a prototype for monitoring astronaut health offline.'),
+    ('<a href="/proyectos/astravital/">Ver ASTRAVITAL</a>', '<a href="/en/projects/astravital/">Explore ASTRAVITAL</a>'),
     ('<h2>Experiencia</h2>', '<h2>Experience</h2>'),
     ('Elige un nodo para ver mi trabajo.', 'Select a node to see my work.'),
     ('Jun a oct 2026', 'Jun to Oct 2026'),
     ('Full stack freelance', 'Freelance full stack developer'),
-    ('Ver herramientas', 'View tools'),
+    ('Herramientas por categoría', 'Tools by category'),
     ('Ver 6 proyectos más', 'View 6 more projects'),
     ('187 escenarios de API y 65 pruebas web para una billetera digital.', '187 API scenarios and 65 web tests for a digital wallet.'),
     ('Dos agentes de IA se turnan el trabajo con supervisión humana.', 'Two AI agents hand off work under human supervision.'),
@@ -57,9 +60,6 @@ PARES = [
     ('Jul 2026 a hoy', 'Jul 2026 to present'),
     ('Ene 2026 a hoy', 'Jan 2026 to present'),
     ('Glucky Health (jun a oct 2026), salud digital para centros médicos de LATAM: desarrollé el módulo de información clínica y seguimiento de pacientes en un monorepo TypeScript con Node.js, Express y PostgreSQL con Drizzle ORM, con automatizaciones y mensajería por WhatsApp.', 'Glucky Health (Jun to Oct 2026), digital health for medical centers in Latin America: built the clinical records and patient follow-up module in a TypeScript monorepo with Node.js, Express and PostgreSQL with Drizzle ORM, plus WhatsApp automations and messaging.'),
-    ('Jaramillo &amp; Asociados (dic 2025), firma legal de Huánuco: diseñé y desarrollé su web oficial,', 'Jaramillo &amp; Asociados (Dec 2025), law firm in Huánuco: designed and built its official website,'),
-    ('con React, Vite y TypeScript, publicada en Vercel.', 'with React, Vite and TypeScript, deployed on Vercel.'),
-    ('Dic 2025', 'Dec 2025'),
     ('Implemento funcionalidades del backend con NestJS y TypeScript.', 'I build backend features with NestJS and TypeScript.'),
     ('Desarrollé los flujos de facturación para empresas e integré la pasarela de pagos.', 'I built the company billing flows and integrated the payment gateway.'),
     ('Doy soporte a la arquitectura de datos y documento el sistema con diagramas de arquitectura.', 'I support the data architecture and document the system with architecture diagrams.'),
@@ -70,7 +70,6 @@ PARES = [
     ('Defino la visión de producto y las decisiones técnicas de principio a fin.', 'I own the product vision and the technical decisions end to end.'),
     ('Desarrollo full stack con React, Next.js y TypeScript, y diseño la arquitectura de datos y las integraciones.',
      'I build full stack with React, Next.js and TypeScript, and design the data architecture and integrations.'),
-    (', con React, Vite y TypeScript, publicada en Vercel.', ', with React, Vite and TypeScript, deployed on Vercel.'),
     ('Tecnologías', 'Tech stack'),
     ('Tres áreas de la ingeniería de software que trabajo a diario, y las herramientas que uso en cada capa.',
      'Three areas of software engineering I work on every day, and the tools I use in each layer.'),
